@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.File;
 
-public class Test01tableroSeCargaAPartirDeUnMapaPredefinido {
+public class Test01CargaDelTablero {
 
     @Test
     public void tableroSeCargaAPartirDeUnMapaPredefinido() {
