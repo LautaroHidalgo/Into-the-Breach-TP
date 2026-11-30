@@ -19,7 +19,7 @@ import edu.fiuba.algo3.modelo.tablero.excepciones.TableroInvalidoException;
 
 public class Tablero {
     private Map<Posicion, Casilla> casillas = new HashMap<>();
-    private final Map<Posicion, Comando> movimientos = new HashMap<>();
+    private final List<Comando> movimientos = new ArrayList<>();
     private Comando estadoDeshacer = new SinMovimiento();
     private final Queue<Vek> ataquesAnunciados = new ArrayDeque<>();
     private static final int CASILLAS_MAXIMAS = 64;
@@ -143,14 +143,24 @@ public class Tablero {
             throw new MovimientoNoPermitidoException("La unidad no puede moverse a " + destino);
         }
         Comando movimiento = casillaEn(origen).moverUnidadA(casillaEn(destino));
-        movimientos.put(destino, estadoDeshacer.registrarEnTurno(movimiento));
+        movimientos.add(estadoDeshacer.registrarEnTurno(movimiento));
     }
 
     public void deshacerMovimiento(Posicion posicionActual) {
-        Comando movimiento = movimientos.getOrDefault(posicionActual, estadoDeshacer);
-        movimiento.deshacer();
+        Casilla casillaActual = casillaEn(posicionActual);
+        Comando movimiento = buscarMovimientoEn(casillaActual);
+        movimiento.deshacer(casillaActual);
         estadoDeshacer = new ComandoMoverSinDeshacer();
-        movimientos.replaceAll((pos, cmd) -> estadoDeshacer);
+        movimientos.clear();
+    }
+
+    private Comando buscarMovimientoEn(Casilla casillaActual) {
+        for (Comando comando : movimientos) {
+            if (comando.correspondeA(casillaActual)) {
+                return comando;
+            }
+        }
+        return estadoDeshacer;
     }
 
     public void anunciarAtaqueVek(Vek vek, Direccion direccion) {

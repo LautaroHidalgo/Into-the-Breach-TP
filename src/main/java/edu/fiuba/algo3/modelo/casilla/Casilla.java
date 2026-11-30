@@ -5,6 +5,8 @@ import edu.fiuba.algo3.modelo.tablero.comandos.*;
 import edu.fiuba.algo3.modelo.unidades.SinUnidad;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
+import java.util.Map;
+
 public class Casilla {
     private Terreno terreno;
     //cambio: una casilla vacía tiene SinUnidad en vez de null
@@ -105,6 +107,11 @@ public class Casilla {
 
     public Comando moverUnidadA(Casilla destino) {
         return unidad.moverseEntre(this, destino);
+    }
+
+    public void deshacerMovimiento(Map<Unidad, Comando> movimientos, Comando estadoDeshacer) {
+        Comando movimiento = movimientos.getOrDefault(this.unidad, estadoDeshacer);
+        movimiento.deshacer(this);
     }
 
     public void deshacerMovimientoHacia(Casilla origen) {

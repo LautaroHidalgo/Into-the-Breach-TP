@@ -3,7 +3,6 @@ package edu.fiuba.algo3.entrega_1;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import edu.fiuba.algo3.modelo.unidades.*;
 import edu.fiuba.algo3.modelo.unidades.mech.MechCanon;
 import edu.fiuba.algo3.modelo.unidades.mech.MechCombate;
 import edu.fiuba.algo3.modelo.unidades.vek.Saltador;
@@ -27,11 +26,10 @@ public class DeshacerMovimientoTest {
 
         MechCombate mech = new MechCombate();
         Saltador vek = new Saltador();
-
-        // ACT
         tablero.posicionarUnidad(origen, mech);
         tablero.posicionarUnidad(posVek, vek);
 
+        // ACT
         tablero.moverUnidad(origen, destino);
         mech.atacar(destino, posVek, tablero);
 
@@ -70,6 +68,7 @@ public class DeshacerMovimientoTest {
 
     @Test
     public void dosMechsDistintosNoPuedenDeshacerSuMovimientoEnElMismoTurno() {
+        // ARRANGE
         File mapa = new File("src/main/mapas/mapaParaMovimiento.csv");
         Tablero tablero = new Tablero(mapa, new RedElectrica());
         Posicion origenMech1 = new Posicion(1, 2);
@@ -82,10 +81,12 @@ public class DeshacerMovimientoTest {
         tablero.posicionarUnidad(origenMech1, mech1);
         tablero.posicionarUnidad(origenMech2, mech2);
 
+        // ACT
         tablero.moverUnidad(origenMech1, destinoMech1);
         tablero.moverUnidad(origenMech2, destinoMech2);
         tablero.deshacerMovimiento(destinoMech1);
 
+        // ASSERT
         assertThrows(
                 MovimientoNoPermitidoException.class,
                 () -> tablero.deshacerMovimiento(destinoMech2),
@@ -95,6 +96,7 @@ public class DeshacerMovimientoTest {
 
     @Test
     public void noSePuedeDeshacerEnUnaCasillaDondeNoHuboMovimiento() {
+        // ARRANGE
         File mapa = new File("src/main/mapas/mapaParaMovimiento.csv");
         Tablero tablero = new Tablero(mapa, new RedElectrica());
         Posicion posicionMech = new Posicion(1, 2);
@@ -102,6 +104,7 @@ public class DeshacerMovimientoTest {
         MechCombate mech = new MechCombate();
         tablero.posicionarUnidad(posicionMech, mech);
 
+        // ACT & ASSERT
         assertThrows(
                 MovimientoNoPermitidoException.class,
                 () -> tablero.deshacerMovimiento(posicionMech),
@@ -109,4 +112,31 @@ public class DeshacerMovimientoTest {
         );
     }
 
+    // como los movimientos se asocian a la Unidad
+    // y no a la posición destino, si un Mech se mueve y luego es empujado a otra casilla,
+    // igualmente puede deshacer su movimiento desde su nueva posición y volver al origen.
+    @Test
+    public void sePuedeDeshacerElMovimientoDeUnMechAunqueHayaSidoEmpujado() {
+        // ARRANGE
+        File mapa = new File("src/main/mapas/mapaParaMovimiento.csv");
+        Tablero tablero = new Tablero(mapa, new RedElectrica());
+        Posicion origenMech1 = new Posicion(1, 2);
+        Posicion destinoMech1 = new Posicion(1, 3);
+        Posicion posicionTrasEmpuje = new Posicion(1, 4);
+        Posicion posMech2 = new Posicion(1, 1);
+
+        MechCombate mech1 = new MechCombate();
+        MechCanon mech2 = new MechCanon();
+        tablero.posicionarUnidad(origenMech1, mech1);
+        tablero.posicionarUnidad(posMech2, mech2);
+
+        // ACT
+        tablero.moverUnidad(origenMech1, destinoMech1);
+        mech2.atacar(posMech2, destinoMech1, tablero);
+        tablero.deshacerMovimiento(posicionTrasEmpuje);
+
+        // ASSERT
+        assertTrue(tablero.unidadEstaEn(mech1, origenMech1));
+        assertFalse(tablero.estaOcupada(posicionTrasEmpuje));
+    }
 }
