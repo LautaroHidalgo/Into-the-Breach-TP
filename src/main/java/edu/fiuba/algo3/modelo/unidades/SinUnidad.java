@@ -20,6 +20,11 @@ public class SinUnidad extends Unidad{
     }
 
     @Override
+    public Unidad sobreviviente(){
+        return this;
+    }
+
+    @Override
     public void recibirContaminacion() {
         // No hay nadie a quien contaminar.
     }

@@ -36,6 +36,10 @@ public abstract class Unidad {
         return vida > 0;
     }
 
+    public Unidad sobreviviente() {
+        return estaViva() ? this : new SinUnidad();
+    }
+
     public void terminarEnAcido() {
         desplazamiento.terminarEnAcido(this);
     }
