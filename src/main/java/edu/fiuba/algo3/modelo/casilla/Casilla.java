@@ -109,15 +109,9 @@ public class Casilla {
         return unidad.moverseEntre(this, destino);
     }
 
-    public void deshacerMovimiento(Map<Unidad, Comando> movimientos, Comando estadoDeshacer) {
-        Comando movimiento = movimientos.getOrDefault(this.unidad, estadoDeshacer);
-        movimiento.deshacer(this);
+    public void reiniciarTurnoUnidad() {
+        unidad.reiniciarTurno();
     }
 
-    public void deshacerMovimientoHacia(Casilla origen) {
-        Unidad movida = unidad;
-        movida.deshacerMovimiento();
-        liberar();
-        origen.recibirUnidad(movida);
-    }
+
 }

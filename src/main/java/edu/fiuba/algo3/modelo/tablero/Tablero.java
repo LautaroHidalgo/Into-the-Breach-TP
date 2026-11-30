@@ -9,9 +9,8 @@ import java.util.Map;
 import java.util.Queue;
 
 import edu.fiuba.algo3.modelo.unidades.*;
-import edu.fiuba.algo3.modelo.unidades.vek.Vek;
 import edu.fiuba.algo3.modelo.casilla.*;
-import edu.fiuba.algo3.modelo.tablero.comandos.*;
+import edu.fiuba.algo3.modelo.tablero.comandos.Comando;
 import edu.fiuba.algo3.modelo.tablero.excepciones.AccionNoPermitidaException;
 import edu.fiuba.algo3.modelo.tablero.excepciones.MovimientoNoPermitidoException;
 import edu.fiuba.algo3.modelo.tablero.excepciones.PosicionFueraDelTableroException;
@@ -19,9 +18,6 @@ import edu.fiuba.algo3.modelo.tablero.excepciones.TableroInvalidoException;
 
 public class Tablero {
     private Map<Posicion, Casilla> casillas = new HashMap<>();
-    private final List<Comando> movimientos = new ArrayList<>();
-    private Comando estadoDeshacer = new SinMovimiento();
-    private final Queue<Vek> ataquesAnunciados = new ArrayDeque<>();
     private static final int CASILLAS_MAXIMAS = 64;
     private static final int TAMANIO = 8;
 
@@ -138,40 +134,24 @@ public class Tablero {
         return movimientosValidos;
     }
 
-    public void moverUnidad(Posicion origen, Posicion destino) {
+    public Comando moverUnidad(Posicion origen, Posicion destino) {
         if (!movimientosValidosDesde(origen).contains(destino)) {
             throw new MovimientoNoPermitidoException("La unidad no puede moverse a " + destino);
         }
-        Comando movimiento = casillaEn(origen).moverUnidadA(casillaEn(destino));
-        movimientos.add(estadoDeshacer.registrarEnTurno(movimiento));
+        return casillaEn(origen).moverUnidadA(casillaEn(destino));
     }
 
-    public void deshacerMovimiento(Posicion posicionActual) {
-        Casilla casillaActual = casillaEn(posicionActual);
-        Comando movimiento = buscarMovimientoEn(casillaActual);
-        movimiento.deshacer(casillaActual);
-        estadoDeshacer = new ComandoMoverSinDeshacer();
-        movimientos.clear();
+    public boolean comandoCorrespondeA(Comando comando, Posicion posicionActual) {
+        return comando.correspondeA(casillaEn(posicionActual));
     }
 
-    private Comando buscarMovimientoEn(Casilla casillaActual) {
-        for (Comando comando : movimientos) {
-            if (comando.correspondeA(casillaActual)) {
-                return comando;
-            }
-        }
-        return estadoDeshacer;
+    public void deshacerCon(Comando comando, Posicion posicionActual) {
+        comando.deshacer(casillaEn(posicionActual));
     }
 
-    public void anunciarAtaqueVek(Vek vek, Direccion direccion) {
-        vek.anunciarAtaque(direccion);
-        ataquesAnunciados.add(vek);
-    }
-
-    public void ejecutarAtaquesAnunciados() {
-        while (!ataquesAnunciados.isEmpty()) {
-            Vek vek = ataquesAnunciados.remove();
-            vek.ejecutarAtaque(this);
+    public void reiniciarTurnoDeUnidades() {
+        for (Casilla casilla : casillas.values()) {
+            casilla.reiniciarTurnoUnidad();
         }
     }
 

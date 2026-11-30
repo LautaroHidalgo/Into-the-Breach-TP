@@ -87,6 +87,10 @@ public abstract class Unidad {
         estadoSalud = estadoSaludPrevio;
     }
 
+    public void reiniciarTurno() {
+        estadoTurno = new Disponible();
+    }
+
     public void verificarQuePuedeAtacar() {
         estadoTurno.verificarQuePuedeAtacar();
     }
