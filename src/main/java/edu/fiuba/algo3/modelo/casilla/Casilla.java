@@ -5,6 +5,8 @@ import edu.fiuba.algo3.modelo.tablero.comandos.*;
 import edu.fiuba.algo3.modelo.unidades.SinUnidad;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
+import java.util.Map;
+
 public class Casilla {
     private Terreno terreno;
     private Unidad unidad = new SinUnidad();
@@ -115,10 +117,9 @@ public class Casilla {
         return unidad.moverseEntre(this, destino);
     }
 
-    public void deshacerMovimientoHacia(Casilla origen) {
-        Unidad movida = unidad;
-        movida.deshacerMovimiento();
-        liberar();
-        origen.recibirUnidad(movida);
+    public void reiniciarTurnoUnidad() {
+        unidad.reiniciarTurno();
     }
+
+
 }
