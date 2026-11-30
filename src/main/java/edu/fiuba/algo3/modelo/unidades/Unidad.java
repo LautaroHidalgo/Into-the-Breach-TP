@@ -95,9 +95,6 @@ public abstract class Unidad {
         estadoTurno = estadoTurno.registrarAtaque();
     }
 
-    public void reiniciarTurno() {
-        estadoTurno = new Disponible();
-    }
 
     public int vida() {
         return vida;

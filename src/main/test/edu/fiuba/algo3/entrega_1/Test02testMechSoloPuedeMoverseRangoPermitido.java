@@ -1,7 +1,7 @@
 package edu.fiuba.algo3.entrega_1;
-import edu.fiuba.algo3.modelo.Casilla.*;
-import edu.fiuba.algo3.modelo.Tablero.*;
-import edu.fiuba.algo3.modelo.unidades.MechCombate;
+import edu.fiuba.algo3.modelo.casilla.*;
+import edu.fiuba.algo3.modelo.tablero.*;
+import edu.fiuba.algo3.modelo.unidades.mech.MechCombate;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
@@ -10,7 +10,7 @@ import java.util.HashSet;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class TestMovimientoUnidad {
+public class Test02testMechSoloPuedeMoverseRangoPermitido {
     
     /*public void testUnidadPuedeMoverseACualquierCasillaEnUnMapaLibre(){
         File mapa = new File("src/test/resources/mapas/mapaTest2.csv");

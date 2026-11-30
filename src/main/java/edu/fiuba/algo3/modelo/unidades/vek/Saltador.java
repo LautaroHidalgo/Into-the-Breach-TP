@@ -1,7 +1,7 @@
-package edu.fiuba.algo3.modelo.unidades;
-
-
+package edu.fiuba.algo3.modelo.unidades.vek;
 import edu.fiuba.algo3.modelo.armas.AtaqueAdyacente;
+import edu.fiuba.algo3.modelo.unidades.desplazamiento.Terrestre;
+
 
 public class Saltador extends Vek {
 
