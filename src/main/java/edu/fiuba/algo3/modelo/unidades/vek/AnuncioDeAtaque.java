@@ -6,5 +6,5 @@ import edu.fiuba.algo3.modelo.tablero.Tablero;
 
 public interface AnuncioDeAtaque {
     AnuncioDeAtaque anunciar(Direccion direccion);
-    AnuncioDeAtaque ejecutar(Vek vek, Posicion origen, Tablero tablero);
+    void ejecutar(Vek vek, Posicion origen, Tablero tablero);
 }

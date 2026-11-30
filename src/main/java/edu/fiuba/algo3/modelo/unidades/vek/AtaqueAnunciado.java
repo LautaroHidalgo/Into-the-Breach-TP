@@ -17,9 +17,8 @@ class AtaqueAnunciado implements AnuncioDeAtaque {
     }
 
     @Override
-    public AnuncioDeAtaque ejecutar(Vek vek, Posicion origen, Tablero tablero) {
+    public void ejecutar(Vek vek, Posicion origen, Tablero tablero) {
         Posicion objetivo = origen.obtenerAdyacente(direccion);
         vek.atacar(origen, objetivo, tablero);
-        return new SinAtaqueAnunciado();
     }
 }

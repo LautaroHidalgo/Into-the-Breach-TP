@@ -12,7 +12,7 @@ class SinAtaqueAnunciado implements AnuncioDeAtaque {
     }
 
     @Override
-    public AnuncioDeAtaque ejecutar(Vek vek, Posicion origen, Tablero tablero) {
-        return this;
+    public void ejecutar(Vek vek, Posicion origen, Tablero tablero) {
+        // no se ejecuta un ataque, solo se anunció
     }
 }
