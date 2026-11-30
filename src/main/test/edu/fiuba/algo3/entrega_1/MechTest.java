@@ -66,12 +66,13 @@ public class MechTest {
         Posicion origen = new Posicion(1, 2);
         Posicion destino = new Posicion(1, 3);
         MechCombate mech = new MechCombate();
+        Turno turno = new Turno(tablero);
 
         tablero.posicionarUnidad(origen, mech);
-        tablero.moverUnidad(origen, destino);
+        turno.moverUnidad(origen, destino);
 
         // ACT
-        tablero.deshacerMovimiento(destino);
+        turno.deshacerMovimiento(destino);
 
         // ASSERT
         assertFalse(tablero.estaOcupada(destino));

@@ -25,9 +25,14 @@ public class ComandoMover implements Comando {
     }
 
     @Override
-    public void deshacer() {
+    public void deshacer(Casilla casillaActual) {
         unidad.deshacerMovimiento(estadoSaludPrevio);
-        destino.liberar();
+        casillaActual.liberar();
         origen.recibirUnidad(unidad);
+    }
+
+    @Override
+    public boolean correspondeA(Casilla casilla) {
+        return casilla.contiene(unidad);
     }
 }
