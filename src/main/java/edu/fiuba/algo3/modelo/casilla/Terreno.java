@@ -22,7 +22,7 @@ public class Terreno {
 
 
     public void recibirUnidadEmpujada(Unidad empujada, Casilla origen, Casilla destino) {
-        empujada.recibirDanio(Unidad.DANIO_COLISION);
+        empujada.recibirDanioPorColision();
     }
 
     public void aplicarEfecto(Unidad unidad) {

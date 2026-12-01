@@ -115,4 +115,8 @@ public abstract class Unidad {
     public void ubicarseEn(Posicion posicion) {
         this.posicion = posicion;
     }
+
+    public void recibirDanioPorColision() {
+        recibirDanio(DANIO_COLISION);
+    }
 }
