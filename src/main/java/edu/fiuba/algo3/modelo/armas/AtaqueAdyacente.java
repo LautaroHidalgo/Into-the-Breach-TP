@@ -13,7 +13,7 @@ public abstract class AtaqueAdyacente extends Arma {
     }
 
     @Override
-    protected boolean alcanza(Posicion origen, Posicion objetivo){
+    public boolean alcanza(Posicion origen, Posicion objetivo){
         return origen.distanciaACelda(objetivo) == DISTANCIA;
     }
 

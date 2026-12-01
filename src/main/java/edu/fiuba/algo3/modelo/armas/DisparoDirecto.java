@@ -11,7 +11,7 @@ public abstract class DisparoDirecto extends Arma {
     }
 
     @Override
-    protected boolean alcanza(Posicion origen, Posicion objetivo) {
+    public boolean alcanza(Posicion origen, Posicion objetivo) {
         return origen.estaAlineadaCon(objetivo);
     }
 

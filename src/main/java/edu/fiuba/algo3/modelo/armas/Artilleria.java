@@ -14,7 +14,7 @@ public class Artilleria extends Arma {
     }
 
     @Override
-    protected boolean alcanza(Posicion origen, Posicion objetivo) {
+    public boolean alcanza(Posicion origen, Posicion objetivo) {
         return origen.estaAlineadaCon(objetivo) && origen.distanciaACelda(objetivo) >= DISTANCIA_MINIMA;
     }
 
