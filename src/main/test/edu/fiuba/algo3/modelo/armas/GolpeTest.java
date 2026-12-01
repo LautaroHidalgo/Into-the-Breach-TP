@@ -14,7 +14,7 @@ import java.io.File;
 import static org.junit.jupiter.api.Assertions.*;
 
 
-public class AtaqueAdyacenteTest {
+public class GolpeTest {
 
     private Tablero tablero;
     private final Posicion origen = new Posicion(3, 3);
@@ -30,7 +30,7 @@ public class AtaqueAdyacenteTest {
         Luciernaga vek = new Luciernaga();
         tablero.posicionarUnidad(adyacente, vek);
 
-        new AtaqueAdyacente(1).atacar(tablero, origen, adyacente);
+        new Golpe(1).atacar(tablero, origen, adyacente);
 
         assertEquals(2, vek.vida());
         assertTrue(tablero.unidadEstaEn(vek, adyacente));
@@ -38,7 +38,7 @@ public class AtaqueAdyacenteTest {
 
     @Test
     public void noPuedeAtacarUnaCasillaQueNoEsAdyacente() {
-        AtaqueAdyacente arma = new AtaqueAdyacente(1);
+        AtaqueAdyacente arma = new Golpe(1);
 
         assertThrows(ObjetivoInvalidoException.class,
                 () -> arma.atacar(tablero, origen, new Posicion(3, 5)));

@@ -16,7 +16,7 @@ public abstract class DisparoDirecto extends Arma {
     }
 
     @Override
-    protected void disparar(Tablero tablero, Posicion origen, Posicion objetivo, Direccion direccion) {
+    protected final void disparar(Tablero tablero, Posicion origen, Posicion objetivo, Direccion direccion) {
         Posicion impacto = tablero.buscarPrimerImpacto(origen, direccion);
         tablero.atacar(impacto, danio);
         aplicarEfectoSobre(tablero, impacto, direccion);

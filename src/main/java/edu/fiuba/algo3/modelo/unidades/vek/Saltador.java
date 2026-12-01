@@ -1,5 +1,5 @@
 package edu.fiuba.algo3.modelo.unidades.vek;
-import edu.fiuba.algo3.modelo.armas.AtaqueAdyacente;
+import edu.fiuba.algo3.modelo.armas.Golpe;
 import edu.fiuba.algo3.modelo.unidades.desplazamiento.Terrestre;
 
 
@@ -10,6 +10,6 @@ public class Saltador extends Vek {
     private static final int DANIO_MORDIDA = 2;
 
     public Saltador() {
-        super(VIDA, MOVIMIENTO, new AtaqueAdyacente(DANIO_MORDIDA), new Terrestre());
+        super(VIDA, MOVIMIENTO, new Golpe(DANIO_MORDIDA), new Terrestre());
     }
 }
