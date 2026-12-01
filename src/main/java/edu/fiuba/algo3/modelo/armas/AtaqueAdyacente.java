@@ -4,7 +4,7 @@ import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 
-public class AtaqueAdyacente extends Arma {
+public abstract class AtaqueAdyacente extends Arma {
 
     private static final int DISTANCIA = 1;
 
@@ -18,7 +18,10 @@ public class AtaqueAdyacente extends Arma {
     }
 
     @Override
-    protected void disparar(Tablero tablero, Posicion origen, Posicion objetivo, Direccion direccion) {
+    protected final void disparar(Tablero tablero, Posicion origen, Posicion objetivo, Direccion direccion) {
         tablero.atacar(objetivo, danio);
+        aplicarEfectoSobre(tablero, objetivo, direccion);
     }
+
+    protected abstract void aplicarEfectoSobre(Tablero tablero, Posicion objetivo, Direccion direccion);
 }

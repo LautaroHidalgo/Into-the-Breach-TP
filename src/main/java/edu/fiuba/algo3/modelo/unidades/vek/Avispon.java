@@ -1,5 +1,5 @@
 package edu.fiuba.algo3.modelo.unidades.vek;
-import edu.fiuba.algo3.modelo.armas.AtaqueAdyacente;
+import edu.fiuba.algo3.modelo.armas.Golpe;
 import edu.fiuba.algo3.modelo.unidades.desplazamiento.Volador;
 
 
@@ -10,7 +10,7 @@ public class Avispon extends Vek {
     public static final int DANIO_PICADURA = 1;
 
     public Avispon() {
-        super(VIDA, MOVIMIENTO, new AtaqueAdyacente(DANIO_PICADURA), new Volador());
+        super(VIDA, MOVIMIENTO, new Golpe(DANIO_PICADURA), new Volador());
     }
 
 }

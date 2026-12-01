@@ -14,8 +14,7 @@ public class Puno extends AtaqueAdyacente {
     }
 
     @Override
-    protected void disparar(Tablero tablero, Posicion origen, Posicion objetivo, Direccion direccion) {
-        super.disparar(tablero, origen, objetivo, direccion);
+    protected void aplicarEfectoSobre(Tablero tablero, Posicion objetivo, Direccion direccion) {
         tablero.empujarUnidad(objetivo, direccion);
     }
 }
