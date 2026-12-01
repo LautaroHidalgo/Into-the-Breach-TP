@@ -19,7 +19,7 @@ public abstract class Arma {
         disparar(tablero, origen, objetivo, origen.direccionHacia(objetivo));
     }
 
-    protected abstract boolean alcanza(Posicion origen, Posicion objetivo);
+    public abstract boolean alcanza(Posicion origen, Posicion objetivo);
 
     protected abstract void disparar(Tablero tablero, Posicion origen, Posicion objetivo, Direccion direccion);
 }

@@ -11,5 +11,9 @@ public abstract class Mech extends UnidadDeCombate {
         super(vida, movimiento, arma, new Terrestre());
 
     }
-
+    
+    @Override
+    public boolean esMech() {
+        return estaViva();
+    }
 }

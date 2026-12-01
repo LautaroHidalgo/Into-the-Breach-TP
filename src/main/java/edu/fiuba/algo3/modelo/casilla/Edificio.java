@@ -34,4 +34,9 @@ public class Edificio extends Terreno{
     public void recibirUnidadEmpujada(Unidad empujada, Casilla origen, Casilla destino) {
         this.estado.recibirUnidadEmpujada(this, empujada, origen, destino);
     }
+
+    @Override
+    public boolean esEdificioIntacto() {
+        return !esTransitable();
+    }
 }

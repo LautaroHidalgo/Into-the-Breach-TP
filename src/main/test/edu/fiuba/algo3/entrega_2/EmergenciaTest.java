@@ -22,7 +22,7 @@ public class EmergenciaTest {
         File mapa = new File("src/main/mapas/mapaSinObstaculos.csv");
         Tablero tablero = new Tablero(mapa, new RedElectrica());
 
-        Emergencia emergencia = new Emergencia(
+        FaseEmergencia emergencia = new FaseEmergencia(
             new LectorEmergenciasJSON()
         );
 
@@ -47,7 +47,7 @@ public class EmergenciaTest {
         File mapa = new File("src/main/mapas/mapaSinObstaculos.csv");
         Tablero tablero = new Tablero(mapa, new RedElectrica());
 
-        Emergencia emergencia = new Emergencia(
+        FaseEmergencia emergencia = new FaseEmergencia(
             new LectorEmergenciasJSON()
         );
 

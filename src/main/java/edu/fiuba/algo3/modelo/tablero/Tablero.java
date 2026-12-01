@@ -161,6 +161,33 @@ public class Tablero {
     }
 
     public void emergerUnidad(Posicion posicion, Vek vek) {
+        if (!estaDentro(posicion)) {
+        throw new PosicionFueraDelTableroException(posicion);
+    }
         casillaEn(posicion).emergerUnidad(vek);
+    } 
+
+    public List<Posicion> posicionesEdificios() {
+        List<Posicion> posiciones = new ArrayList<>();
+
+        for (Posicion posicion : casillas.keySet()) {
+            if (casillaEn(posicion).tieneEdificioIntacto()) {
+                posiciones.add(posicion);
+            }
+        }
+
+        return posiciones;
+    }
+
+    public List<Posicion> posicionesMechs() {
+        List<Posicion> posiciones = new ArrayList<>();
+
+        for (Posicion posicion : casillas.keySet()) {
+            if (casillaEn(posicion).tieneMech()) {
+                posiciones.add(posicion);
+            }
+        }
+
+        return posiciones;
     }
 }

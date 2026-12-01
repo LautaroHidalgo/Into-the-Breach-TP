@@ -124,4 +124,8 @@ public abstract class Unidad {
     public void recibirDanioPorEmergencia() {
         recibirDanio(DANIO_EMERGENCIA);
     }
+
+    public boolean esMech() {
+        return false;
+    }
 }

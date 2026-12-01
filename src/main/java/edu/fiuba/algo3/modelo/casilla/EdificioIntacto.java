@@ -27,4 +27,6 @@ class EdificioIntacto implements EstadoEdificio {
         empujada.recibirDanioPorColision();
         edificio.recibirAtaque(Unidad.DANIO_COLISION);
     }
+
+    
 }

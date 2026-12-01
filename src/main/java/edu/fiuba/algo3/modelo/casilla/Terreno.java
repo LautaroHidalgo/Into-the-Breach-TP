@@ -31,5 +31,9 @@ public class Terreno {
     public boolean permiteAtacar(Unidad unidad) {
         return true;
     }
+
+    public boolean esEdificioIntacto() {
+        return false;
+    }
 }
 

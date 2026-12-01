@@ -6,12 +6,12 @@ import edu.fiuba.algo3.modelo.unidades.vek.Vek;
 import java.util.Map;
 import java.io.IOException;
 
-public class Emergencia {
+public class FaseEmergencia {
 
     private final LectorEmergencias lector;
     private final GeneradorVeks generador;
 
-    public Emergencia(LectorEmergencias lector) {
+    public FaseEmergencia(LectorEmergencias lector) {
         this.lector = lector;
         this.generador = new GeneradorVeks();
     }

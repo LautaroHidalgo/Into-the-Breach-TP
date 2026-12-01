@@ -124,9 +124,16 @@ public class Casilla {
         if (ocupada()) {
             unidad.recibirDanioPorEmergencia();
             retirarUnidadSiMurio();
-            return;
         }else{
             recibirUnidad(vek);
         }
+    }
+
+    public boolean tieneEdificioIntacto() {
+        return terreno.esEdificioIntacto();
+    }
+
+    public boolean tieneMech() {
+        return unidad.esMech();
     }
 }
