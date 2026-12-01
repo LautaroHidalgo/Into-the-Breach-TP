@@ -2,7 +2,6 @@ package edu.fiuba.algo3.entrega_1;
 import edu.fiuba.algo3.modelo.casilla.*;
 import edu.fiuba.algo3.modelo.tablero.*;
 import edu.fiuba.algo3.modelo.unidades.mech.MechCombate;
-
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
@@ -12,6 +11,11 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class Test02testMechSoloPuedeMoverseRangoPermitido {
+    
+    /*public void testUnidadPuedeMoverseACualquierCasillaEnUnMapaLibre(){
+        File mapa = new File("src/test/resources/mapas/mapaTest2.csv");
+        Tablero tablero = new Tablero(mapa);
+    }*/
     
     @Test
     public void testMechSoloPuedeMoverseRangoPermitido() {
@@ -37,6 +41,7 @@ public class Test02testMechSoloPuedeMoverseRangoPermitido {
         listaEsperada.add(new Posicion(3, 2));
         listaEsperada.add(new Posicion(3, 3));
         listaEsperada.add(new Posicion(4, 2));
+
 
         assertEquals(new HashSet<>(listaEsperada),new HashSet<>(movimientos));
     }

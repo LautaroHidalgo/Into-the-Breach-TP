@@ -3,7 +3,6 @@ package edu.fiuba.algo3.entrega_2;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import edu.fiuba.algo3.modelo.unidades.*;
 import edu.fiuba.algo3.modelo.unidades.mech.MechCanon;
 import edu.fiuba.algo3.modelo.unidades.mech.MechCombate;
 import edu.fiuba.algo3.modelo.unidades.vek.Avispon;
@@ -109,6 +108,7 @@ public class AcidoTest {
         //ARRANGE
         File mapa = new File("src/main/mapas/mapaTestAcido.csv");
         Tablero tablero = new Tablero(mapa, new RedElectrica());
+        Turno turno = new Turno(tablero);
 
         Posicion origenSuelo = new Posicion(1, 3);
         Posicion destinoAcido = new Posicion(1, 4);
@@ -117,8 +117,8 @@ public class AcidoTest {
         tablero.posicionarUnidad(origenSuelo, mech);
 
         //ACT
-        tablero.moverUnidad(origenSuelo, destinoAcido);
-        tablero.deshacerMovimiento(destinoAcido);
+        turno.moverUnidad(origenSuelo, destinoAcido);
+        turno.deshacerMovimiento(destinoAcido);
         mech.recibirDanio(1);
 
         //ASSERT
@@ -131,6 +131,7 @@ public class AcidoTest {
         // ARRANGE
         File mapa = new File("src/main/mapas/mapaTestAcido.csv");
         Tablero tablero = new Tablero(mapa, new RedElectrica());
+        Turno turno = new Turno(tablero);
 
         Posicion origenSuelo = new Posicion(1, 2);
         Posicion destinoSuelo = new Posicion(1, 3);
@@ -140,15 +141,12 @@ public class AcidoTest {
         tablero.posicionarUnidad(origenSuelo, mech);
 
         // ACT
-        tablero.moverUnidad(origenSuelo, destinoSuelo);
-        tablero.deshacerMovimiento(destinoSuelo);
+        turno.moverUnidad(origenSuelo, destinoSuelo);
+        turno.deshacerMovimiento(destinoSuelo);
         mech.recibirDanio(1);
 
         // ASSERT
         assertTrue(tablero.unidadEstaEn(mech, origenSuelo));
         assertEquals(1, mech.vida());
     }
-
-
-
 }

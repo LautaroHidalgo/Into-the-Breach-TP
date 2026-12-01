@@ -36,6 +36,10 @@ public abstract class Unidad {
         return vida > 0;
     }
 
+    public Unidad sobreviviente() {
+        return estaViva() ? this : new SinUnidad();
+    }
+
     public void terminarEnAcido() {
         desplazamiento.terminarEnAcido(this);
     }
@@ -87,6 +91,10 @@ public abstract class Unidad {
         estadoSalud = estadoSaludPrevio;
     }
 
+    public void reiniciarTurno() {
+        estadoTurno = new Disponible();
+    }
+
     public void verificarQuePuedeAtacar() {
         estadoTurno.verificarQuePuedeAtacar();
     }
@@ -95,9 +103,6 @@ public abstract class Unidad {
         estadoTurno = estadoTurno.registrarAtaque();
     }
 
-    public void reiniciarTurno() {
-        estadoTurno = new Disponible();
-    }
 
     public int vida() {
         return vida;

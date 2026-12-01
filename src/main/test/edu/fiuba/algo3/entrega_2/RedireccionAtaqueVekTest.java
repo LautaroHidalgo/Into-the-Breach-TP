@@ -5,7 +5,9 @@ import edu.fiuba.algo3.modelo.casilla.RedElectrica;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
+import edu.fiuba.algo3.modelo.tablero.Turno;
 import edu.fiuba.algo3.modelo.unidades.mech.MechCanon;
+import edu.fiuba.algo3.modelo.unidades.mech.MechCombate;
 import edu.fiuba.algo3.modelo.unidades.vek.Avispon;
 import edu.fiuba.algo3.modelo.unidades.vek.Saltador;
 
@@ -49,6 +51,40 @@ public class RedireccionAtaqueVekTest {
         assertTrue(tablero.estaOcupada(posicionVekVictima));
 
         assertEquals(edificio, tablero.buscarPrimerImpacto(posicionVek, direccion));
+    }
+
+    @Test
+    public void unVekQueNoAnuncioSuAtaqueNoAtaca() {
+        //ARRANGE
+        Tablero tablero = new Tablero(new File("src/main/mapas/mapaSinObstaculos.csv"), new RedElectrica());
+        Saltador saltador = new Saltador();
+        MechCombate mech = new MechCombate();
+        tablero.posicionarUnidad(new Posicion(3, 3), saltador);
+        tablero.posicionarUnidad(new Posicion(3, 4), mech);
+
+        //ACT
+        saltador.ejecutarAtaque(tablero);
+
+        //ASSERT
+        assertEquals(3, mech.vida());
+    }
+
+    @Test
+    public void elAtaqueAnunciadoSeConsumeAlEjecutarse() {
+        //ARRANGE
+        Tablero tablero = new Tablero(new File("src/main/mapas/mapaSinObstaculos.csv"), new RedElectrica());
+        Saltador saltador = new Saltador();
+        MechCombate mech = new MechCombate();
+        tablero.posicionarUnidad(new Posicion(3, 3), saltador);
+        tablero.posicionarUnidad(new Posicion(3, 4), mech);
+        saltador.anunciarAtaque(Direccion.DERECHA);
+
+        //ACT
+        saltador.ejecutarAtaque(tablero);
+        saltador.ejecutarAtaque(tablero);
+
+        //ASSERT
+        assertEquals(1, mech.vida());
     }
 
 }

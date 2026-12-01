@@ -44,8 +44,9 @@ public class AguaTest {
 
         artilleria.atacar(posicionArtilleria, objetivoArtilleria, tablero);
 
-        assertTrue(tablero.unidadEstaEn(saltador, agua));
         assertFalse(saltador.estaViva());
+        assertFalse(tablero.unidadEstaEn(saltador, agua));
+        assertFalse(tablero.estaOcupada(agua));
     }
 
     @Test

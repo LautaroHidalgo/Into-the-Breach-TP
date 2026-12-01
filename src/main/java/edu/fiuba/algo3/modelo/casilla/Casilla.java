@@ -5,9 +5,10 @@ import edu.fiuba.algo3.modelo.tablero.comandos.*;
 import edu.fiuba.algo3.modelo.unidades.SinUnidad;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
+import java.util.Map;
+
 public class Casilla {
     private Terreno terreno;
-    //cambio: una casilla vacía tiene SinUnidad en vez de null
     private Unidad unidad = new SinUnidad();
     private Posicion posicion;
 
@@ -41,6 +42,7 @@ public class Casilla {
     public void recibirUnidadQueLlega(Unidad unidadQueLlega) {
         recibirUnidad(unidadQueLlega);
         this.terreno.aplicarEfecto(unidadQueLlega);
+        retirarUnidadSiMurio();
     }
 
     // el terreno decide si su unidad puede atacar desde acá (en el Agua la terrestre no)
@@ -76,11 +78,19 @@ public class Casilla {
     //el ataque le llega a lo que haya en la casilla, Si está vacía SinUnidad no hace nada
     public void recibirAtaque(int danio) {
         unidad.recibirDanio(danio);
+        retirarUnidadSiMurio();
         terreno.recibirAtaque(danio);
     }
 
     public void empujarUnidadHacia(Casilla destino) {
         unidad.serEmpujada(this, destino);
+        retirarUnidadSiMurio();
+        destino.retirarUnidadSiMurio();
+    }
+
+    // una unidad si muere se retira del tablero en el momento que muere
+    private void retirarUnidadSiMurio() {
+        unidad = unidad.sobreviviente();
     }
 
     //la unidad que ocupa esta casilla decide si hay choque, si está vacía decide el terreno
@@ -107,10 +117,9 @@ public class Casilla {
         return unidad.moverseEntre(this, destino);
     }
 
-    public void deshacerMovimientoHacia(Casilla origen) {
-        Unidad movida = unidad;
-        movida.deshacerMovimiento();
-        liberar();
-        origen.recibirUnidad(movida);
+    public void reiniciarTurnoUnidad() {
+        unidad.reiniciarTurno();
     }
+
+
 }
