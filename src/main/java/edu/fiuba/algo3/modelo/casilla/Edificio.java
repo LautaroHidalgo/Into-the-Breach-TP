@@ -7,31 +7,45 @@ import edu.fiuba.algo3.modelo.unidades.Unidad;
  */
 public class Edificio extends Terreno{
 
+    private static final int DANIO_A_LA_RED = 1;
     private final RedElectrica redElectrica;
-    private EstadoEdificio estado;
+    private boolean estaDestruido;
 
     public Edificio(RedElectrica redElectrica) {
         this.redElectrica = redElectrica;
-        this.estado = new EdificioIntacto();
+        this.estaDestruido = false;
     }
 
     @Override
     public boolean esTransitable() {
-        return this.estado.esTransitable();
+        return this.estaDestruido;
     }
 
     @Override
     public boolean bloqueaDisparos() {
-        return this.estado.bloqueaDisparos();
+        return !this.estaDestruido;
     }
 
     @Override
     public void recibirAtaque(int danio) {
-        this.estado = this.estado.recibirAtaque(danio, this.redElectrica);
+        if (!this.estaDestruido && danio > 0) {
+            this.estaDestruido = true;
+            this.redElectrica.restarEnergia(DANIO_A_LA_RED);
+        }
     }
 
     @Override
     public void recibirUnidadEmpujada(Unidad empujada, Casilla origen, Casilla destino) {
-        this.estado.recibirUnidadEmpujada(this, empujada, origen, destino);
+        if (this.estaDestruido) {
+            origen.liberar();
+            destino.recibirUnidad(empujada);
+            return;
+        }
+        super.recibirUnidadEmpujada(empujada, origen, destino);
+        this.recibirAtaque(Unidad.DANIO_COLISION);
+    }
+
+    public boolean estaDestruido() {
+        return this.estaDestruido;
     }
 }
