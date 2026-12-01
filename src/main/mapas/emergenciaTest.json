@@ -1,0 +1,19 @@
+{
+    "emergencias": [
+        {
+            "tipo": "Avispon",
+            "fila": 1,
+            "columna": 3
+        },
+        {
+            "tipo": "Luciernaga",
+            "fila": 4,
+            "columna": 5
+        },
+        {
+            "tipo": "Saltador",
+            "fila": 2,
+            "columna": 6
+        }
+    ]
+}
