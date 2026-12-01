@@ -26,7 +26,7 @@ public class Emergencia {
             String tipo = puntosDeSpawn.get(posicion);
             Vek vek = generador.generar(tipo);
 
-            tablero.posicionarUnidad(posicion, vek);
+            tablero.emergerUnidad(posicion, vek);
         }
     }
 }

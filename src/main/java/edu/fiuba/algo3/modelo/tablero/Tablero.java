@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Queue;
 
 import edu.fiuba.algo3.modelo.unidades.*;
+import edu.fiuba.algo3.modelo.unidades.vek.Vek;
 import edu.fiuba.algo3.modelo.casilla.*;
 import edu.fiuba.algo3.modelo.tablero.comandos.Comando;
 import edu.fiuba.algo3.modelo.tablero.excepciones.AccionNoPermitidaException;
@@ -157,5 +158,9 @@ public class Tablero {
 
     public boolean estaOcupada(Posicion posicion) {
         return casillaEn(posicion).ocupada();
+    }
+
+    public void emergerUnidad(Posicion posicion, Vek vek) {
+        casillaEn(posicion).emergerUnidad(vek);
     }
 }

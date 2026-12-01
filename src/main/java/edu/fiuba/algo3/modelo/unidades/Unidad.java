@@ -10,6 +10,7 @@ import edu.fiuba.algo3.modelo.unidades.estadoturno.EstadoTurno;
 
 public abstract class Unidad {
     public static final int DANIO_COLISION = 1;
+    private static final int DANIO_EMERGENCIA = 1;
 
     private int vida;
     private final int movimiento;
@@ -118,5 +119,9 @@ public abstract class Unidad {
 
     public void recibirDanioPorColision() {
         recibirDanio(DANIO_COLISION);
+    }
+
+    public void recibirDanioPorEmergencia() {
+        recibirDanio(DANIO_EMERGENCIA);
     }
 }

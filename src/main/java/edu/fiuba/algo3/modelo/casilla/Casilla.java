@@ -4,8 +4,7 @@ import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.comandos.*;
 import edu.fiuba.algo3.modelo.unidades.SinUnidad;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
-
-import java.util.Map;
+import edu.fiuba.algo3.modelo.unidades.vek.Vek;
 
 public class Casilla {
     private Terreno terreno;
@@ -121,5 +120,13 @@ public class Casilla {
         unidad.reiniciarTurno();
     }
 
-
+    public void emergerUnidad(Vek vek) {
+        if (ocupada()) {
+            unidad.recibirDanioPorEmergencia();
+            retirarUnidadSiMurio();
+            return;
+        }else{
+            recibirUnidad(vek);
+        }
+    }
 }

@@ -9,8 +9,9 @@ import java.io.IOException;
 
 import edu.fiuba.algo3.modelo.casilla.RedElectrica;
 import edu.fiuba.algo3.modelo.tablero.*;
-import edu.fiuba.algo3.modelo.fases.*;
+import edu.fiuba.algo3.modelo.unidades.mech.MechCombate;
 import edu.fiuba.algo3.repositorios.LectorEmergenciasJSON;
+import edu.fiuba.algo3.modelo.fases.*;
 
 public class EmergenciaTest {
     
@@ -37,5 +38,33 @@ public class EmergenciaTest {
         assertTrue(tablero.estaOcupada(posicionLuciernaga));
         assertTrue(tablero.estaOcupada(posicionSaltador));
         assertFalse(tablero.estaOcupada(new Posicion(3, 3)));
+    }
+
+    @Test
+    public void unMechBloqueaLaEmergenciaYRecibeUnPuntoDeDanio()
+            throws IOException {
+
+        File mapa = new File("src/main/mapas/mapaSinObstaculos.csv");
+        Tablero tablero = new Tablero(mapa, new RedElectrica());
+
+        Emergencia emergencia = new Emergencia(
+            new LectorEmergenciasJSON()
+        );
+
+        Posicion posicionEmergencia = new Posicion(1, 3);
+        MechCombate mech = new MechCombate();
+
+        tablero.posicionarUnidad(posicionEmergencia, mech);
+
+        int vidaInicial = mech.vida();
+
+        emergencia.spawnearVeks(
+            tablero, "src/main/mapas/emergenciaTest.json"
+        );
+
+        assertEquals(vidaInicial - 1, mech.vida());
+        assertTrue(tablero.unidadEstaEn(mech, posicionEmergencia));
+        assertTrue(tablero.estaOcupada(new Posicion(4, 5)));
+        assertTrue(tablero.estaOcupada(new Posicion(2, 6)));
     }
 }
