@@ -1,9 +1,12 @@
 package edu.fiuba.algo3.modelo.unidades;
 
-import edu.fiuba.algo3.modelo.Casilla.Casilla;
-import edu.fiuba.algo3.modelo.Tablero.Posicion;
-import edu.fiuba.algo3.modelo.unidades.estados.*;
-import edu.fiuba.algo3.modelo.Tablero.comandos.*;
+import edu.fiuba.algo3.modelo.casilla.Casilla;
+import edu.fiuba.algo3.modelo.tablero.Posicion;
+import edu.fiuba.algo3.modelo.tablero.comandos.*;
+import edu.fiuba.algo3.modelo.unidades.desplazamiento.Desplazamiento;
+import edu.fiuba.algo3.modelo.unidades.estadosalud.*;
+import edu.fiuba.algo3.modelo.unidades.estadoturno.Disponible;
+import edu.fiuba.algo3.modelo.unidades.estadoturno.EstadoTurno;
 
 public abstract class Unidad {
     public static final int DANIO_COLISION = 1;
@@ -31,6 +34,10 @@ public abstract class Unidad {
 
     public boolean estaViva() {
         return vida > 0;
+    }
+
+    public Unidad sobreviviente() {
+        return estaViva() ? this : new SinUnidad();
     }
 
     public void terminarEnAcido() {
@@ -84,6 +91,10 @@ public abstract class Unidad {
         estadoSalud = estadoSaludPrevio;
     }
 
+    public void reiniciarTurno() {
+        estadoTurno = new Disponible();
+    }
+
     public void verificarQuePuedeAtacar() {
         estadoTurno.verificarQuePuedeAtacar();
     }
@@ -92,9 +103,6 @@ public abstract class Unidad {
         estadoTurno = estadoTurno.registrarAtaque();
     }
 
-    public void reiniciarTurno() {
-        estadoTurno = new Disponible();
-    }
 
     public int vida() {
         return vida;

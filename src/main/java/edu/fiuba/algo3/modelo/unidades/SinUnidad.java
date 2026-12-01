@@ -1,6 +1,7 @@
 package edu.fiuba.algo3.modelo.unidades;
 
-import edu.fiuba.algo3.modelo.Casilla.Casilla;
+import edu.fiuba.algo3.modelo.casilla.Casilla;
+import edu.fiuba.algo3.modelo.unidades.desplazamiento.Terrestre;
 
 public class SinUnidad extends Unidad{
 
@@ -16,6 +17,11 @@ public class SinUnidad extends Unidad{
     @Override
     public void recibirDanio(int cantidad){
         // No hay nadie que reciba el daño.
+    }
+
+    @Override
+    public Unidad sobreviviente(){
+        return this;
     }
 
     @Override
