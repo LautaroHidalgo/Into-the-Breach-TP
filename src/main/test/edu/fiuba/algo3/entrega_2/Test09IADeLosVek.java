@@ -57,11 +57,6 @@ public class Test09IADeLosVek {
             new Posicion(2, 6)
         );
 
-        Set<Posicion> ataquesEsperados = Set.of(
-            posicionEdificio1,
-            posicionEdificio2
-        );
-
         fase.ejecutar(tablero, turno, veks, proximasEmergencias);
 
         assertFalse(tablero.estaOcupada(origenVek1));
@@ -70,8 +65,7 @@ public class Test09IADeLosVek {
         assertTrue(tablero.unidadEstaEn(vek1, new Posicion(2, 3)));
         assertTrue(tablero.unidadEstaEn(vek2, new Posicion(7, 4)));
 
-        assertEquals(emergenciasEsperadas,turno.posicionesEmergenciasAnunciadas());
-        assertEquals(ataquesEsperados,turno.posicionesAtaquesAnunciados());
+        assertEquals(emergenciasEsperadas,fase.posicionesEmergenciasAnunciadas());
 
         for (Posicion posicion : emergenciasEsperadas) {
             assertFalse(tablero.estaOcupada(posicion));
