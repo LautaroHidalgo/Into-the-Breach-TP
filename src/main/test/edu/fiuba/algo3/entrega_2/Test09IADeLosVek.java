@@ -62,7 +62,7 @@ public class Test09IADeLosVek {
             posicionEdificio2
         );
 
-        fase.ejecutar(veks, "src/main/mapas/emergenciaTest.json");
+        fase.ejecutar(tablero, turno, veks, proximasEmergencias);
 
         assertFalse(tablero.estaOcupada(origenVek1));
         assertFalse(tablero.estaOcupada(origenVek2));
