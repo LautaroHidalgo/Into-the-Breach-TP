@@ -8,14 +8,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 
+import edu.fiuba.algo3.modelo.tablero.excepciones.*;
 import edu.fiuba.algo3.modelo.unidades.*;
 import edu.fiuba.algo3.modelo.unidades.vek.Vek;
 import edu.fiuba.algo3.modelo.casilla.*;
 import edu.fiuba.algo3.modelo.tablero.comandos.Comando;
-import edu.fiuba.algo3.modelo.tablero.excepciones.AccionNoPermitidaException;
-import edu.fiuba.algo3.modelo.tablero.excepciones.MovimientoNoPermitidoException;
-import edu.fiuba.algo3.modelo.tablero.excepciones.PosicionFueraDelTableroException;
-import edu.fiuba.algo3.modelo.tablero.excepciones.TableroInvalidoException;
 
 public class Tablero {
     private Map<Posicion, Casilla> casillas = new HashMap<>();
@@ -99,6 +96,15 @@ public class Tablero {
             actual = actual.obtenerAdyacente(direccion);
         }
         return actual;
+    }
+
+    public Posicion posicionDe(Unidad unidad) {
+        for (Posicion posicion : casillas.keySet()) {
+            if (casillaEn(posicion).contiene(unidad)) {
+                return posicion;
+            }
+        }
+        throw new UnidadFueraDelTableroException();
     }
 
     public boolean unidadEstaEn(Unidad unidad, Posicion posicion) {
