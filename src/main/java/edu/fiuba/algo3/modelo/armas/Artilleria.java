@@ -14,12 +14,12 @@ public class Artilleria extends Arma {
     }
 
     @Override
-    public boolean alcanza(Posicion origen, Posicion objetivo) {
+    public boolean alcanza(Tablero tablero, Posicion origen, Posicion objetivo) {
         return origen.estaAlineadaCon(objetivo) && origen.distanciaACelda(objetivo) >= DISTANCIA_MINIMA;
     }
 
     @Override
-    protected void disparar(Tablero tablero, Posicion origen, Posicion objetivo, Direccion direccion) {
+    protected void disparar(Tablero tablero, Posicion origen, Posicion objetivo) {
         tablero.atacar(objetivo, danio);
         for (Direccion haciaAfuera : Direccion.values()) {
             tablero.empujarUnidad(objetivo.obtenerAdyacente(haciaAfuera), haciaAfuera);

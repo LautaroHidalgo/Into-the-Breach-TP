@@ -36,7 +36,7 @@ public class IAVek {
         for (Posicion posicion : opcionesDeMovimiento) {
             for (Posicion objetivo : objetivos) {
 
-                if (vek.puedeAtacarDesde(origen, posicion, objetivo, tablero)) {
+                if (vek.puedeAtacarDesde(tablero, posicion, objetivo)) {
                     moverSiEsNecesario(origen, posicion, tablero);
                     turno.anunciarAtaqueVek(vek, posicion.direccionHacia(objetivo));
                     return true;

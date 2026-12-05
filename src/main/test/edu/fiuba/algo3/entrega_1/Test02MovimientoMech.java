@@ -10,7 +10,7 @@ import java.util.HashSet;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class Test02testMechSoloPuedeMoverseRangoPermitido {
+public class Test02MovimientoMech {
     
     /*public void testUnidadPuedeMoverseACualquierCasillaEnUnMapaLibre(){
         File mapa = new File("src/test/resources/mapas/mapaTest2.csv");

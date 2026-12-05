@@ -16,7 +16,7 @@ import java.io.File;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class Test04ElCanonImpactaALaPrimeraUnidadEnLineaRecta {
+public class Test04AtaqueCanion {
 
     private Tablero tablero;
 
@@ -50,14 +50,20 @@ public class Test04ElCanonImpactaALaPrimeraUnidadEnLineaRecta {
     public void test04BElCanonImpactaAlPrimerObstaculoEnLineaRectaYNoALasUnidadesDetras() {
         Posicion posicionMech = new Posicion(3, 0);
         MechCanon mech = new MechCanon();
-        Luciernaga detras = new Luciernaga();
         tablero.posicionarUnidad(posicionMech, mech);
-        tablero.agregarCasilla(new Posicion(3, 2), new Casilla(new Montania()));
-        tablero.posicionarUnidad(new Posicion(3, 4), detras);
 
-        mech.atacar(posicionMech, new Posicion(3, 4), tablero);
+        Posicion posicionLuciernaga = new Posicion(3, 4);
+        Luciernaga Luciernaga = new Luciernaga();
+        
+        Posicion posicionObstaculo = new Posicion(3, 2);
+        Casilla obstaculo = new Casilla(new Montania());
 
-        assertEquals(3, detras.vida());
-        assertTrue(tablero.unidadEstaEn(detras, new Posicion(3, 4)));
+        tablero.agregarCasilla(posicionObstaculo, obstaculo);
+        tablero.posicionarUnidad(posicionLuciernaga, Luciernaga);
+
+        mech.atacar(posicionMech, posicionLuciernaga, tablero);
+
+        assertEquals(3, Luciernaga.vida());
+        assertTrue(tablero.unidadEstaEn(Luciernaga, posicionLuciernaga));
     }
 }

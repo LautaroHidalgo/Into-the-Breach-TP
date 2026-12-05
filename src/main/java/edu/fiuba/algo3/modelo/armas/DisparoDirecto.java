@@ -11,15 +11,17 @@ public abstract class DisparoDirecto extends Arma {
     }
 
     @Override
-    public boolean alcanza(Posicion origen, Posicion objetivo) {
-        return origen.estaAlineadaCon(objetivo);
+    public boolean alcanza(Tablero tablero, Posicion origen, Posicion objetivo) {
+        Direccion direccion = origen.direccionHacia(objetivo);
+        Posicion impacto = tablero.buscarPrimerImpacto(origen, direccion);
+        return impacto.equals(objetivo);
     }
 
     @Override
-    protected final void disparar(Tablero tablero, Posicion origen, Posicion objetivo, Direccion direccion) {
-        Posicion impacto = tablero.buscarPrimerImpacto(origen, direccion);
-        tablero.atacar(impacto, danio);
-        aplicarEfectoSobre(tablero, impacto, direccion);
+    protected final void disparar(Tablero tablero, Posicion origen, Posicion objetivo) {
+        Direccion direccion = origen.direccionHacia(objetivo);
+        tablero.atacar(objetivo, danio);
+        aplicarEfectoSobre(tablero, objetivo, direccion);
     }
 
     protected abstract void aplicarEfectoSobre(Tablero tablero, Posicion posicion, Direccion direccion);

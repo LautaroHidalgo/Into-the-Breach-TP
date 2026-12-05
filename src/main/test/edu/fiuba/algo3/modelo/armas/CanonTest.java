@@ -29,8 +29,9 @@ public class CanonTest {
 
     @Test
     public void noPuedeDispararAUnaCasillaQueNoEstaEnLineaRecta() {
+        Posicion posicionNoAlineada = new Posicion(4, 2);
         assertThrows(ObjetivoInvalidoException.class,
-                () -> canon.atacar(tablero, origen, new Posicion(4, 2)));
+                () -> canon.atacar(tablero, origen, posicionNoAlineada));
     }
 
     @Test

@@ -13,12 +13,13 @@ public abstract class AtaqueAdyacente extends Arma {
     }
 
     @Override
-    public boolean alcanza(Posicion origen, Posicion objetivo){
+    public boolean alcanza(Tablero tablero, Posicion origen, Posicion objetivo){
         return origen.distanciaACelda(objetivo) == DISTANCIA;
     }
 
     @Override
-    protected final void disparar(Tablero tablero, Posicion origen, Posicion objetivo, Direccion direccion) {
+    protected final void disparar(Tablero tablero, Posicion origen, Posicion objetivo) {
+        Direccion direccion = origen.direccionHacia(objetivo);
         tablero.atacar(objetivo, danio);
         aplicarEfectoSobre(tablero, objetivo, direccion);
     }

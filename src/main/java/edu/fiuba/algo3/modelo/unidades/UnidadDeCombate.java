@@ -23,7 +23,7 @@ public abstract class UnidadDeCombate extends Unidad {
         registrarAtaque();
     }
 
-    public boolean puedeAtacarDesde(Posicion origen, Posicion posicion, Posicion objetivo, Tablero tablero) {
-        return arma.alcanza(origen, objetivo);
+    public boolean puedeAtacarDesde(Tablero tablero, Posicion origen, Posicion objetivo) {
+        return arma.alcanza(tablero, origen, objetivo);
     }
 }

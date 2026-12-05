@@ -11,7 +11,7 @@ import java.io.File;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class Test03PunioCausaDanioYEmpuja {
+public class Test03AtaquePunio {
     private Tablero tablero;
 
     @Test
