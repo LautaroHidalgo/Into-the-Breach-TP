@@ -20,5 +20,9 @@ public abstract class Arma {
 
     public abstract boolean alcanza(Tablero tablero, Posicion origen, Posicion objetivo);
 
+    public boolean alcanceDesdePosicionHipotetica(Tablero tablero, Posicion posicionActual, Posicion origenHipotetico, Posicion objetivo){
+        return alcanza(tablero,origenHipotetico,objetivo); 
+    };
+
     protected abstract void disparar(Tablero tablero, Posicion origen, Posicion objetivo);
 }

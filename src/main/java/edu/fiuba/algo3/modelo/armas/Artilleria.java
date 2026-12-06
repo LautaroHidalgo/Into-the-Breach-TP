@@ -25,5 +25,4 @@ public class Artilleria extends Arma {
             tablero.empujarUnidad(objetivo.obtenerAdyacente(haciaAfuera), haciaAfuera);
         }
     }
-
 }

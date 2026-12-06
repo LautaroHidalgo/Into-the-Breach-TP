@@ -101,6 +101,18 @@ public class Tablero {
         return actual;
     }
 
+    public Posicion buscarPrimerImpactoDesdePosicionHipotetica(Posicion posicionActual, Posicion origenHipotetico, Direccion direccion) {
+        Posicion actual = origenHipotetico.obtenerAdyacente(direccion);
+        while (!casillaEn(actual).detieneDisparos()) {
+            actual = actual.obtenerAdyacente(direccion);
+            if(actual.equals(posicionActual)){
+                actual = actual.obtenerAdyacente(direccion);
+            }
+        }
+        return actual;
+    }
+    
+
     public boolean unidadEstaEn(Unidad unidad, Posicion posicion) {
         return casillaEn(posicion).contiene(unidad);
     }
