@@ -107,6 +107,10 @@ public class Tablero {
         throw new UnidadFueraDelTableroException();
     }
 
+    public void atacarDesde(Posicion origen, Posicion objetivo) {
+        casillaEn(origen).suUnidadAtaca(origen, objetivo, this);
+    }
+
     public boolean unidadEstaEn(Unidad unidad, Posicion posicion) {
         return casillaEn(posicion).contiene(unidad);
     }

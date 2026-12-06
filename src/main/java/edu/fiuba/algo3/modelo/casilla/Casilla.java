@@ -1,6 +1,7 @@
 package edu.fiuba.algo3.modelo.casilla;
 
 import edu.fiuba.algo3.modelo.tablero.Posicion;
+import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.comandos.*;
 import edu.fiuba.algo3.modelo.unidades.SinUnidad;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
@@ -107,6 +108,9 @@ public class Casilla {
         return unidad.ocupaCasilla() || terreno.bloqueaDisparos();
     }
 
+    public void suUnidadAtaca(Posicion origen, Posicion objetivo, Tablero tablero) {
+        unidad.atacar(origen, objetivo, tablero);
+    }
 
     public boolean contiene(Unidad otra) {
         return unidad == otra;

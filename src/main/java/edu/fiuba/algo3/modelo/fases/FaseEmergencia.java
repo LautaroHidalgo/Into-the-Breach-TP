@@ -18,6 +18,11 @@ public class FaseEmergencia {
         this.generador = new GeneradorVeks();
     }
 
+    //para cuando las emergencias ya vienen cargadas el lector no se usa
+    public FaseEmergencia() {
+        this(ruta -> Map.of());
+    }
+
     public void spawnearVeks(Tablero tablero, String ruta)
             throws IOException {
         hacerEmerger(tablero, lector.leer(ruta));
