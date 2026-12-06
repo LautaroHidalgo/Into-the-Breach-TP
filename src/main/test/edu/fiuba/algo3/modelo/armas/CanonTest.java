@@ -42,13 +42,19 @@ public class CanonTest {
 
     @Test
     public void unEdificioFrenaElDisparo(){
-        Luciernaga detras = new Luciernaga();
-        tablero.agregarCasilla(new Posicion(3,2), new Casilla(new Edificio(new RedElectrica())));
-        tablero.posicionarUnidad(new Posicion(3, 4), detras);
+        Luciernaga luciernagaDetras = new Luciernaga();
+        Posicion posicionLuciernaga = new Posicion(3, 4);
 
-        canon.atacar(tablero, origen, new Posicion(3, 4));
+        Posicion posicionEdificio = new Posicion(3,2);
+        Casilla edificio = new Casilla(new Edificio(new RedElectrica()));
 
-        assertEquals(3, detras.vida());
+        tablero.agregarCasilla(posicionEdificio,edificio);
+        tablero.posicionarUnidad(posicionLuciernaga, luciernagaDetras);
+
+        assertThrows(ObjetivoInvalidoException.class, () -> 
+        canon.atacar(tablero, origen, new Posicion(3, 4)));
+
+        assertEquals(3, luciernagaDetras.vida());
     }
 
     @Test

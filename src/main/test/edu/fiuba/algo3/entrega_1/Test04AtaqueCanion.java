@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.entrega_1;
 
+import edu.fiuba.algo3.modelo.armas.ObjetivoInvalidoException;
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.Montania;
 import edu.fiuba.algo3.modelo.casilla.RedElectrica;
@@ -26,7 +27,7 @@ public class Test04AtaqueCanion {
     }
 
     @Test
-    public void test04ElCanonImpactaALaPrimeraUnidadEnLineaRectaYNoALasQueEstanDetras() {
+    public void test04AElCanonDaniaYEmpujaSoloALaPrimeraUnidad() {
         Posicion posicionMech = new Posicion(3, 0);
         MechCanon mech = new MechCanon();
         Posicion posicionLuciernaga = new Posicion(3, 3);
@@ -38,7 +39,7 @@ public class Test04AtaqueCanion {
         tablero.posicionarUnidad(posicionLuciernaga, primera);
         tablero.posicionarUnidad(posicionSaltador, detras);
 
-        mech.atacar(posicionMech, new Posicion(3, 7), tablero);
+        mech.atacar(posicionMech, posicionLuciernaga, tablero);
 
         assertEquals(2, primera.vida());
         assertTrue(tablero.unidadEstaEn(primera, new Posicion(3, 4)));
@@ -47,7 +48,30 @@ public class Test04AtaqueCanion {
     }
 
     @Test
-    public void test04BElCanonImpactaAlPrimerObstaculoEnLineaRectaYNoALasUnidadesDetras() {
+    public void test04BElCanonNoPuedeAtacarAUnaUnidadDetrasDeOtra() {
+        Posicion posicionMech = new Posicion(3, 0);
+        MechCanon mech = new MechCanon();
+        Posicion posicionLuciernaga = new Posicion(3, 3);
+        Luciernaga primera = new Luciernaga();
+        Posicion posicionSaltador = new Posicion(3, 6);
+        Saltador detras = new Saltador();
+
+        tablero.posicionarUnidad(posicionMech, mech);
+        tablero.posicionarUnidad(posicionLuciernaga, primera);
+        tablero.posicionarUnidad(posicionSaltador, detras);
+
+        assertThrows(ObjetivoInvalidoException.class,
+        () -> mech.atacar(posicionMech, posicionSaltador, tablero));
+
+        assertEquals(3, primera.vida());
+        assertEquals(2, detras.vida());
+
+        assertTrue(tablero.unidadEstaEn(primera, posicionLuciernaga));
+        assertTrue(tablero.unidadEstaEn(detras, posicionSaltador));
+    }
+
+    @Test
+    public void test04CElCanonNoPuedeAtacarAUnaUnidadDetrasDeUnObstaculo() {
         Posicion posicionMech = new Posicion(3, 0);
         MechCanon mech = new MechCanon();
         tablero.posicionarUnidad(posicionMech, mech);
@@ -61,7 +85,8 @@ public class Test04AtaqueCanion {
         tablero.agregarCasilla(posicionObstaculo, obstaculo);
         tablero.posicionarUnidad(posicionLuciernaga, Luciernaga);
 
-        mech.atacar(posicionMech, posicionLuciernaga, tablero);
+        assertThrows(ObjetivoInvalidoException.class,
+        () -> mech.atacar(posicionMech, posicionLuciernaga, tablero));
 
         assertEquals(3, Luciernaga.vida());
         assertTrue(tablero.unidadEstaEn(Luciernaga, posicionLuciernaga));

@@ -34,10 +34,14 @@ public class EscupitajoAcidoTest {
     public void impactaSoloALaPrimeraUnidadEnLinea() {
         Luciernaga primera = new Luciernaga();
         Luciernaga detras = new Luciernaga();
-        tablero.posicionarUnidad(new Posicion(3, 2), primera);
-        tablero.posicionarUnidad(new Posicion(3, 5), detras);
 
-        escupitajo.atacar(tablero, origen, new Posicion(3, 7));
+        Posicion posicionPrimera = new Posicion(3, 2);
+        Posicion posicionDetras = new Posicion(3, 5); 
+        
+        tablero.posicionarUnidad(posicionPrimera, primera);
+        tablero.posicionarUnidad(posicionDetras, detras);
+
+        escupitajo.atacar(tablero, origen, posicionPrimera);
 
         assertEquals(2, primera.vida());
         assertEquals(3, detras.vida());

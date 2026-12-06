@@ -12,9 +12,14 @@ public abstract class DisparoDirecto extends Arma {
 
     @Override
     public boolean alcanza(Tablero tablero, Posicion origen, Posicion objetivo) {
+        if (!origen.estaAlineadaCon(objetivo) || !tablero.estaDentro(objetivo)) {
+            return false;
+        }
+
         Direccion direccion = origen.direccionHacia(objetivo);
         Posicion impacto = tablero.buscarPrimerImpacto(origen, direccion);
-        return impacto.equals(objetivo);
+        
+        return impacto.equals(objetivo) || !tablero.estaDentro(impacto);
     }
 
     @Override
