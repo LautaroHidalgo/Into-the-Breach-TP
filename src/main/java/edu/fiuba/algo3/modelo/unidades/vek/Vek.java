@@ -1,7 +1,10 @@
 package edu.fiuba.algo3.modelo.unidades.vek;
 
+import java.util.List;
 import edu.fiuba.algo3.modelo.armas.Arma;
+import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
+import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidades.UnidadDeCombate;
 import edu.fiuba.algo3.modelo.unidades.desplazamiento.Desplazamiento;
@@ -27,5 +30,16 @@ public abstract class Vek extends UnidadDeCombate {
             anuncioDeAtaque.ejecutar(this, posicion, tablero);
         }
         anuncioDeAtaque = new SinAtaqueAnunciado();
+    }
+
+    public void agregarPosicionAtaqueAnunciado(Tablero tablero, List<Posicion> posiciones) {
+        if (estaViva()) {
+            anuncioDeAtaque.agregarPosicionAnunciada(this, posicion, tablero, posiciones);
+        }
+    }
+
+    @Override
+    public boolean puedeDetenerseEn(Casilla destino) {
+        return super.puedeDetenerseEn(destino) && esTerrenoSeguro(destino);
     }
 }

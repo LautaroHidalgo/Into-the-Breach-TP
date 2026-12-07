@@ -6,6 +6,7 @@ import edu.fiuba.algo3.modelo.tablero.comandos.*;
 import edu.fiuba.algo3.modelo.unidades.SinUnidad;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.unidades.vek.Vek;
+import edu.fiuba.algo3.modelo.unidades.desplazamiento.Desplazamiento;
 
 public class Casilla {
     private Terreno terreno;
@@ -139,5 +140,25 @@ public class Casilla {
 
     public boolean tieneMech() {
         return unidad.esMech();
+    }
+
+    public boolean esLibreYTransitable() {
+        return esTransitable() && !ocupada();
+    }
+
+    public boolean permiteSobrevolar() {
+        return terreno.permiteSobrevolar();
+    }
+
+    public boolean esSeguraPara(Desplazamiento desplazamiento) {
+        return terreno.esSeguroPara(desplazamiento);
+    }
+
+    public boolean suUnidadPuedeAtravesar(Casilla destino) {
+        return unidad.puedeAtravesar(destino);
+    }
+
+    public boolean suUnidadPuedeDetenerseEn(Casilla destino) {
+        return unidad.puedeDetenerseEn(destino);
     }
 }

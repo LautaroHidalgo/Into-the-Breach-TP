@@ -74,6 +74,12 @@ public class Tablero {
         }
     }
 
+    public void verificarQueHayMechEn(Posicion origen) {
+        if (!casillaEn(origen).tieneMech()) {
+            throw new AccionNoPermitidaException("Solo se pueden controlar unidades Mech");
+        }
+    }
+
     public void contaminar(Posicion posicion) {
         casillaEn(posicion).contaminarUnidad();
     }
@@ -144,13 +150,16 @@ public class Tablero {
             }
             for (Direccion direccion : Direccion.values()) {
                 Posicion siguiente = actual.obtenerAdyacente(direccion);
+                Casilla casillaSiguiente = casillaEn(siguiente);
                 if (distancias.containsKey(siguiente)
-                        || !casillaOrigen.suUnidadPuedeEntrarEn(casillaEn(siguiente))) {
+                        || !casillaOrigen.suUnidadPuedeAtravesar(casillaSiguiente)) {
                     continue;
                 }
                 distancias.put(siguiente, distancia + 1);
                 pendientes.add(siguiente);
-                movimientosValidos.add(siguiente);
+                if (casillaOrigen.suUnidadPuedeDetenerseEn(casillaSiguiente)) {
+                    movimientosValidos.add(siguiente);
+                }
             }
         }
         return movimientosValidos;

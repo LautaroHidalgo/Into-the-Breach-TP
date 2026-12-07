@@ -134,4 +134,16 @@ public abstract class Unidad {
     public boolean esMech() {
         return false;
     }
+
+    public boolean puedeAtravesar(Casilla destino) {
+        return desplazamiento.puedeAtravesar(destino);
+    }
+
+    public boolean puedeDetenerseEn(Casilla destino) {
+        return destino.esLibreYTransitable();
+    }
+
+    protected boolean esTerrenoSeguro(Casilla destino) {
+        return destino.esSeguraPara(desplazamiento);
+    }
 }

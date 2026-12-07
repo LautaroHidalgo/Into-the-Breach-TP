@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.modelo.unidades.vek;
 
+import java.util.List;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
@@ -18,7 +19,14 @@ class AtaqueAnunciado implements AnuncioDeAtaque {
 
     @Override
     public void ejecutar(Vek vek, Posicion origen, Tablero tablero) {
-        Posicion objetivo = origen.obtenerAdyacente(direccion);
-        vek.atacar(origen, objetivo, tablero);
+        vek.atacarEnDireccion(origen, direccion, tablero);
+    }
+
+    @Override
+    public void agregarPosicionAnunciada(Vek vek, Posicion origen, Tablero tablero, List<Posicion> posiciones) {
+        Posicion impacto = vek.posicionImpacto(tablero, origen, direccion);
+        if (tablero.estaDentro(impacto)) {
+            posiciones.add(impacto);
+        }
     }
 }
