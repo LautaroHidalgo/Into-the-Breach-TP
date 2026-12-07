@@ -23,4 +23,9 @@ class EnFaseDelJugador extends EstadoPartida {
     void deshacerMovimiento(Partida partida, Posicion posicionActual) {
         partida.deshacerEnElTurno(posicionActual);
     }
+
+    @Override
+    boolean deshacerDisponible(Partida partida) {
+        return partida.deshacerDisponibleEnElTurno();
+    }
 }

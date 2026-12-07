@@ -65,4 +65,16 @@ public class Turno {
     public int numeroActual() {
         return numeroActual;
     }
+
+    public boolean deshacerDisponible() {
+        return estadoDeshacer.permiteDeshacerEnElTurno();
+    }
+
+    public List<Posicion> posicionesAtaquesAnunciados() {
+        List<Posicion> posiciones = new ArrayList<>();
+        for (Vek vek : ataquesAnunciados) {
+            vek.agregarPosicionAtaqueAnunciado(tablero, posiciones);
+        }
+        return posiciones;
+    }
 }

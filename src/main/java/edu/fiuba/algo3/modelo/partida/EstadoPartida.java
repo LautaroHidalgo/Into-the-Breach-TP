@@ -20,4 +20,8 @@ abstract class EstadoPartida {
     void deshacerMovimiento(Partida partida, Posicion posicionActual) {
         throw new AccionNoPermitidaException("Solo se puede deshacer en la Fase del Jugador");
     }
+
+    boolean deshacerDisponible(Partida partida) {
+        return false;
+    }
 }

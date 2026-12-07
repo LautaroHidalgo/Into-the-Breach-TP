@@ -12,6 +12,8 @@ import edu.fiuba.algo3.modelo.unidades.vek.Saltador;
 import edu.fiuba.algo3.modelo.unidades.vek.Vek;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import edu.fiuba.algo3.modelo.unidades.mech.MechCanon;
+import edu.fiuba.algo3.modelo.unidades.vek.Luciernaga;
 
 import java.io.File;
 import java.util.List;
@@ -142,13 +144,78 @@ public class SecuenciaDeFasesTest {
     public void unVekQueEmergeActuaEnElTurnoSiguiente() {
         Partida partida = partidaCon(List.of(), Map.of(1, Map.of(new Posicion(2, 3), "Saltador")));
         for (int i = 0; i < 4; i++) {
-            partida.avanzarFase();   // turno 1 completo: el Saltador emerge pegado al edificio
+            partida.avanzarFase();
         }
 
-        partida.avanzarFase();   // Fase Vek del turno 2
-        partida.avanzarFase();   // Fase del Jugador
-        partida.avanzarFase();   // Fase de Resolución
+        partida.avanzarFase();
+        partida.avanzarFase();
+        partida.avanzarFase();
 
         assertEquals(4, partida.energiaDeLaRed());
+    }
+
+    @Test
+    public void enLaFaseDelJugadorNoSePuedeMoverNiAtacarConUnVek() {
+        // ARRANGE
+        Saltador saltador = new Saltador();
+        tablero.posicionarUnidad(new Posicion(2, 0), saltador);
+        Partida partida = partidaCon(List.of(saltador), Map.of());
+        partida.avanzarFase();
+        Posicion posicionActualVek = tablero.posicionDe(saltador);
+
+        // ACT & ASSERT
+        assertThrows(AccionNoPermitidaException.class,
+                () -> partida.moverUnidad(posicionActualVek, new Posicion(3, 3)));
+        assertThrows(AccionNoPermitidaException.class,
+                () -> partida.atacar(posicionActualVek, edificio));
+    }
+
+    @Test
+    public void deshacerEstaDisponibleEnLaFaseDelJugadorHastaUsarseYSeRehabilitaEnElSiguienteTurno() {
+        // ARRANGE
+        Partida partida = partidaCon(List.of(), Map.of());
+        assertFalse(partida.deshacerDisponible()); // En Fase Vek no está disponible
+
+        // ACT & ASSERT - Turno 1
+        partida.avanzarFase(); // Entra a Fase del Jugador (Turno 1)
+        assertTrue(partida.deshacerDisponible());
+
+        partida.moverUnidad(posicionMech, new Posicion(6, 2));
+        partida.deshacerMovimiento(new Posicion(6, 2));
+        assertFalse(partida.deshacerDisponible());
+
+        partida.avanzarFase();
+        partida.avanzarFase();
+        partida.avanzarFase();
+        partida.avanzarFase();
+
+        assertTrue(partida.deshacerDisponible()); // Rehabilitado en el Turno 2
+    }
+
+    @Test
+    public void lasPosicionesDeAtaquesAnunciadosRespetanElOrdenYSeActualizanAlEmpujarAlVek() {
+        // ARRANGE
+        Posicion posicionCanon = new Posicion(0, 3);
+        tablero.posicionarUnidad(posicionCanon, new MechCanon());
+
+        Saltador saltador = new Saltador();
+        Luciernaga luciernaga = new Luciernaga();
+        tablero.posicionarUnidad(new Posicion(2, 0), saltador);
+        tablero.posicionarUnidad(new Posicion(6, 7), luciernaga);
+
+        Partida partida = partidaCon(List.of(saltador, luciernaga), Map.of());
+
+        // ACT & ASSERT
+        partida.avanzarFase();
+        assertEquals(List.of(edificio, posicionMech), partida.posicionesAtaquesAnunciados());
+
+        partida.atacar(posicionCanon, new Posicion(2, 3));
+        assertEquals(List.of(new Posicion(3, 4), posicionMech), partida.posicionesAtaquesAnunciados());
+
+        partida.avanzarFase();
+        partida.avanzarFase();
+        assertEquals(5, partida.energiaDeLaRed());
+        assertEquals(2, mech.vida());
+        assertEquals(List.of(), partida.posicionesAtaquesAnunciados());
     }
 }

@@ -13,4 +13,8 @@ public interface Comando {
     default Comando registrarEnTurno(Comando nuevoMovimiento) {
         return nuevoMovimiento;
     }
+
+    default boolean permiteDeshacerEnElTurno() {
+        return true;
+    }
 }

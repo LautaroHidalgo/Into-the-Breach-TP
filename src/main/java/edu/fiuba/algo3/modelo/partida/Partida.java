@@ -78,6 +78,14 @@ public class Partida {
         return faseVek.posicionesEmergenciasAnunciadas();
     }
 
+    public boolean deshacerDisponible() {
+        return estado.deshacerDisponible(this);
+    }
+
+    public List<Posicion> movimientosValidosDesde(Posicion origen) {
+        return tablero.movimientosValidosDesde(origen);
+    }
+
     //lo que hace cada fase (solo lo usan los estados)
 
     void ejecutarFaseVek() {
@@ -85,15 +93,21 @@ public class Partida {
     }
 
     void moverEnElTurno(Posicion origen, Posicion destino) {
+        tablero.verificarQueHayMechEn(origen);
         turno.moverUnidad(origen, destino);
     }
 
     void atacarEnElTurno(Posicion origen, Posicion objetivo) {
+        tablero.verificarQueHayMechEn(origen);
         tablero.atacarDesde(origen, objetivo);
     }
 
     void deshacerEnElTurno(Posicion posicionActual) {
         turno.deshacerMovimiento(posicionActual);
+    }
+
+    boolean deshacerDisponibleEnElTurno() {
+        return turno.deshacerDisponible();
     }
 
     // Ejecuta los ataques anunciados y, al final de la resolución, verifica si terminó la partida.
@@ -121,5 +135,9 @@ public class Partida {
             return ResultadoPartida.VICTORIA;
         }
         return ResultadoPartida.EN_CURSO;
+    }
+
+    public List<Posicion> posicionesAtaquesAnunciados() {
+        return turno.posicionesAtaquesAnunciados();
     }
 }
