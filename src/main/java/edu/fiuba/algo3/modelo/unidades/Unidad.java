@@ -2,7 +2,9 @@ package edu.fiuba.algo3.modelo.unidades;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
+import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.comandos.*;
+import edu.fiuba.algo3.modelo.tablero.excepciones.AccionNoPermitidaException;
 import edu.fiuba.algo3.modelo.unidades.desplazamiento.Desplazamiento;
 import edu.fiuba.algo3.modelo.unidades.estadosalud.*;
 import edu.fiuba.algo3.modelo.unidades.estadoturno.Disponible;
@@ -39,6 +41,10 @@ public abstract class Unidad {
 
     public Unidad sobreviviente() {
         return estaViva() ? this : new SinUnidad();
+    }
+
+    public void atacar(Posicion origen, Posicion objetivo, Tablero tablero) {
+        throw new AccionNoPermitidaException("No hay una unidad que pueda atacar en " + origen);
     }
 
     public void terminarEnAcido() {

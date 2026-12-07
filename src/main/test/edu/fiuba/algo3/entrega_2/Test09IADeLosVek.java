@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -43,7 +44,7 @@ public class Test09IADeLosVek {
         tablero.posicionarUnidad(origenVek1, vek1);
         tablero.posicionarUnidad(origenVek2, vek2);
 
-        Map<Vek, Posicion> veks = Map.of(vek1, origenVek1,vek2, origenVek2);
+        List<Vek> veks = List.of(vek1, vek2);
 
         LectorEmergencias lector = new LectorEmergenciasJSON();
 

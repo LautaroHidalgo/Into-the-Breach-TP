@@ -14,8 +14,7 @@ public abstract class UnidadDeCombate extends Unidad {
         this.arma = arma;
     }
 
-    // Valida el estado del turno y la casilla por ejemplo el Agua antes de disparar
-    // recién después de disparar se registra el ataque.
+    @Override
     public void atacar(Posicion origen, Posicion objetivo, Tablero tablero) {
         verificarQuePuedeAtacar();
         tablero.verificarQueSePuedeAtacarDesde(origen);
@@ -25,5 +24,9 @@ public abstract class UnidadDeCombate extends Unidad {
 
     public boolean puedeAtacarDesde(Tablero tablero, Posicion actual, Posicion origen, Posicion objetivo) {
         return arma.alcanceDesdePosicionHipotetica(tablero, actual, origen, objetivo);
+    }
+
+    public boolean puedeAtacarDesde(Posicion origen, Posicion posicion, Posicion objetivo, Tablero tablero) {
+        return arma.alcanceDesdePosicionHipotetica(tablero, origen, posicion, objetivo);
     }
 }

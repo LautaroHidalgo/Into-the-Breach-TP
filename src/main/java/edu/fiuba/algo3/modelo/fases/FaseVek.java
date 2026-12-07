@@ -4,6 +4,7 @@ import edu.fiuba.algo3.modelo.tablero.*;
 import edu.fiuba.algo3.modelo.unidades.vek.Vek;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -13,14 +14,18 @@ public class FaseVek {
     private final Set<Posicion> ataquesAnunciados = new HashSet<>();
     private final Set<Posicion> emergenciasAnunciadas = new HashSet<>();
 
-    public void ejecutar(Tablero tablero, Turno turno, Map<Vek, Posicion> veks, Map<Posicion, String> proximasEmergencias) {
+    // recibe la lista de Veks en vez de un Map<Vek, Posicion> armado desde afuera.
+    // La posición de cada Vek se le pide al tablero así no queda desactualizada
+    // si lo empujaron (en una partida de varios turnos el Map quedaba viejo). Además la lista
+    // mantiene el orden, y con él el orden de los anuncios.
+    public void ejecutar(Tablero tablero, Turno turno, List<Vek> veks, Map<Posicion, String> proximasEmergencias) {
 
         ataquesAnunciados.clear();
         emergenciasAnunciadas.clear();
         
-        for (Vek vek : veks.keySet()) {
+        for (Vek vek : veks) {
             if (vek.estaViva()) {
-                ia.actuar(vek, veks.get(vek), tablero, turno);
+                ia.actuar(vek, tablero.posicionDe(vek), tablero, turno);
             }
         }
         emergenciasAnunciadas.addAll(proximasEmergencias.keySet());
