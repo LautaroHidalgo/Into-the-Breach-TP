@@ -174,4 +174,8 @@ public class Casilla {
     public boolean suUnidadAlcanzaObjetivo(Tablero tablero, Posicion origen, Posicion objetivo) {
         return suUnidadPuedeAtacarEnTurno() && unidad.alcanzaObjetivo(tablero, origen, objetivo);
     }
+
+    public boolean permiteEmergencia() {
+        return terreno.esTransitablePorUnidadTerrestre();
+    }
 }

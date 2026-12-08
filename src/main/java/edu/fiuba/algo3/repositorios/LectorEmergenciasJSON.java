@@ -10,31 +10,26 @@ import org.json.simple.parser.ParseException;
 
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.HashMap;
 
 public class LectorEmergenciasJSON implements LectorEmergencias {
 
     @Override
     public Map<Posicion, String> leer(String ruta) throws IOException {
-
-        Map<Posicion, String> puntosDeSpawn = new HashMap<>();
+        Map<Posicion, String> puntosDeSpawn = new LinkedHashMap<>();
 
         try (FileReader archivo = new FileReader(ruta)) {
-
             JSONObject raiz = (JSONObject) new JSONParser().parse(archivo);
             JSONArray datos = (JSONArray) raiz.get("emergencias");
 
             for (Object elemento : datos) {
                 JSONObject dato = (JSONObject) elemento;
-
                 String tipo = (String) dato.get("tipo");
                 int fila = ((Number) dato.get("fila")).intValue();
                 int columna = ((Number) dato.get("columna")).intValue();
-
                 puntosDeSpawn.put(new Posicion(fila, columna), tipo);
             }
-
         } catch (ParseException e) {
             throw new IOException("JSON de emergencias invalido", e);
         }

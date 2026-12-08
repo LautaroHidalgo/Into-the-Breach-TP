@@ -277,4 +277,10 @@ public class Tablero {
         Collections.sort(objetivos);
         return objetivos;
     }
+
+    public void verificarCasillaValidaParaEmergencia(Posicion posicion) {
+        if (!estaDentro(posicion) || !casillaEn(posicion).permiteEmergencia()) {
+            throw new TableroInvalidoException("Casilla inválida para emergencia: " + posicion);
+        }
+    }
 }
