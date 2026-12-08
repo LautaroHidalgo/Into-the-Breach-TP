@@ -13,6 +13,7 @@ import edu.fiuba.algo3.modelo.unidades.mech.MechCombate;
 import edu.fiuba.algo3.modelo.unidades.vek.Avispon;
 import edu.fiuba.algo3.modelo.unidades.vek.Saltador;
 import org.junit.jupiter.api.Test;
+import edu.fiuba.algo3.modelo.tablero.excepciones.AccionNoPermitidaException;
 
 import java.io.File;
 import java.util.List;
@@ -171,5 +172,150 @@ public class JuegoTerminadoIntegracionTest {
         assertEquals(5, partida.energiaDeLaRed());
         assertEquals(2, partida.vekEliminados());
         assertEquals(2, mechCombate.vida());
+    }
+
+
+
+    // Casos borde
+
+    @Test
+    public void matarDeUnGolpeAUnVekDelanteDeUnEdificioNoEmpujaSuCadaverContraElEdificio() {
+        // ARRANGE
+        RedElectrica red = new RedElectrica();
+        Tablero tablero = new Tablero(new File("src/main/mapas/mapaSinObstaculos.csv"), red);
+        tablero.agregarCasilla(new Posicion(2, 4), new Casilla(new Edificio(red)));
+
+        MechCombate mech = new MechCombate();
+        Saltador saltador = new Saltador();
+        tablero.posicionarUnidad(new Posicion(4, 2), mech);
+        tablero.posicionarUnidad(new Posicion(2, 0), saltador);
+
+        Partida partida = new Partida(tablero, red, List.of(saltador), Map.of());
+
+        // ACT
+        partida.avanzarFase();
+        partida.moverUnidad(new Posicion(4, 2), new Posicion(2, 2));
+        partida.atacar(new Posicion(2, 2), new Posicion(2, 3));
+
+        // ASSERT
+        assertFalse(saltador.estaViva());
+        assertEquals(1, partida.vekEliminados());
+        assertEquals(5, partida.energiaDeLaRed());
+    }
+
+    @Test
+    public void intentarDeshacerUnMechQueYaAtacoNoConsumeElDeshacerDelTurnoParaOtroMech() {
+        // ARRANGE
+        RedElectrica red = new RedElectrica();
+        Tablero tablero = new Tablero(new File("src/main/mapas/mapaSinObstaculos.csv"), red);
+        MechCombate mechA = new MechCombate();
+        MechCanon mechB = new MechCanon();
+        tablero.posicionarUnidad(new Posicion(4, 1), mechA);
+        tablero.posicionarUnidad(new Posicion(6, 1), mechB);
+
+        Partida partida = new Partida(tablero, red, List.of(), Map.of());
+        partida.avanzarFase();
+
+        // ACT
+        partida.moverUnidad(new Posicion(4, 1), new Posicion(4, 2));
+        partida.moverUnidad(new Posicion(6, 1), new Posicion(6, 2));
+        partida.atacar(new Posicion(4, 2), new Posicion(4, 3));
+
+        // ASSERT
+        assertThrows(AccionNoPermitidaException.class,
+                () -> partida.deshacerMovimiento(new Posicion(4, 2)));
+        assertTrue(partida.deshacerDisponible());
+
+        partida.deshacerMovimiento(new Posicion(6, 2));
+        assertTrue(tablero.unidadEstaEn(mechB, new Posicion(6, 1)));
+        assertFalse(partida.deshacerDisponible());
+    }
+
+    @Test
+    public void unVekConUnoDeVidaEmpujadoSobreUnaEmergenciaLaBloqueaMuereYElBloqueadoNoSumaComoEliminado() {
+        // ARRANGE
+        RedElectrica red = new RedElectrica();
+        Tablero tablero = new Tablero(new File("src/main/mapas/mapaSinObstaculos.csv"), red);
+        Posicion casillaEmergencia = new Posicion(1, 1);
+
+        MechCanon mechCanon = new MechCanon();
+        Saltador saltador = new Saltador();
+        tablero.posicionarUnidad(new Posicion(3, 1), mechCanon);
+        tablero.posicionarUnidad(new Posicion(3, 3), saltador);
+
+        Partida partida = new Partida(tablero, red, List.of(saltador),
+                Map.of(1, Map.of(casillaEmergencia, "Luciernaga")));
+
+        // ACT
+        partida.avanzarFase();
+        partida.atacar(new Posicion(3, 1), new Posicion(2, 1));
+        partida.avanzarFase();
+        partida.avanzarFase();
+        partida.avanzarFase(); // Emergencia
+
+        // ASSERT
+        assertFalse(saltador.estaViva());
+        assertFalse(tablero.estaOcupada(casillaEmergencia));
+        assertEquals(1, partida.vekEliminados());
+    }
+
+    @Test
+    public void artilleriaDisparaSobreMontaniaSinDaniarAlEmpujadoFueraDelTableroYDaniandoAmbosEnChoque() {
+        // ARRANGE
+        RedElectrica red = new RedElectrica();
+        Tablero tablero = new Tablero(new File("src/main/mapas/mapaSinObstaculos.csv"), red);
+        tablero.agregarCasilla(new Posicion(0, 4), new Casilla(new Edificio(red)));
+        tablero.agregarCasilla(new Posicion(1, 4), new Casilla(new Montania()));
+        tablero.agregarCasilla(new Posicion(0, 5), new Casilla(new Montania()));
+        tablero.agregarCasilla(new Posicion(3, 3), new Casilla(new Montania()));
+
+        Saltador vekEnBorde = new Saltador();
+        MechArtilleria artilleria = new MechArtilleria();
+        MechCombate mechEmpujado = new MechCombate();
+        MechCanon mechObstaculo = new MechCanon();
+
+        tablero.posicionarUnidad(new Posicion(0, 3), vekEnBorde);
+        tablero.posicionarUnidad(new Posicion(5, 3), artilleria);
+        tablero.posicionarUnidad(new Posicion(1, 2), mechEmpujado);
+        tablero.posicionarUnidad(new Posicion(1, 1), mechObstaculo);
+
+        Partida partida = new Partida(tablero, red, List.of(vekEnBorde), Map.of());
+
+        // ACT
+        partida.avanzarFase();
+        partida.atacar(new Posicion(5, 3), new Posicion(1, 3));
+
+        // ASSERT
+        assertTrue(tablero.unidadEstaEn(vekEnBorde, new Posicion(0, 3)));
+        assertEquals(2, vekEnBorde.vida());
+        assertTrue(tablero.unidadEstaEn(mechEmpujado, new Posicion(1, 2)));
+        assertTrue(tablero.unidadEstaEn(mechObstaculo, new Posicion(1, 1)));
+        assertEquals(2, mechEmpujado.vida());
+        assertEquals(2, mechObstaculo.vida());
+    }
+
+    @Test
+    public void siElUltimoMechMuereEnLaResolucionDelQuintoTurnoEsDerrotaYLaPartidaBloqueaAcciones() {
+        // ARRANGE
+        RedElectrica red = new RedElectrica();
+        Tablero tablero = new Tablero(new File("src/main/mapas/mapaSinObstaculos.csv"), red);
+        MechArtilleria ultimoMech = new MechArtilleria();
+        tablero.posicionarUnidad(new Posicion(4, 4), ultimoMech);
+
+        Partida partida = new Partida(tablero, red, List.of(),
+                Map.of(4, Map.of(new Posicion(4, 3), "Saltador")));
+
+        // ACT
+        for (int i = 0; i < 19; i++) {
+            partida.avanzarFase();
+        }
+
+        // ASSERT
+        assertFalse(ultimoMech.estaViva());
+        assertEquals(5, partida.energiaDeLaRed());
+        assertEquals(ResultadoPartida.DERROTA, partida.resultado());
+        assertThrows(AccionNoPermitidaException.class, partida::avanzarFase);
+        assertThrows(AccionNoPermitidaException.class,
+                () -> partida.moverUnidad(new Posicion(4, 4), new Posicion(4, 5)));
     }
 }
