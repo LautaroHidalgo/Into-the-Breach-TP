@@ -7,16 +7,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Collections;
 
+import edu.fiuba.algo3.modelo.tablero.excepciones.*;
 import edu.fiuba.algo3.modelo.unidades.*;
 import edu.fiuba.algo3.modelo.unidades.vek.Vek;
 import edu.fiuba.algo3.modelo.casilla.*;
 import edu.fiuba.algo3.modelo.casilla.Terreno.FueraDelTablero;
 import edu.fiuba.algo3.modelo.tablero.comandos.Comando;
-import edu.fiuba.algo3.modelo.tablero.excepciones.AccionNoPermitidaException;
-import edu.fiuba.algo3.modelo.tablero.excepciones.MovimientoNoPermitidoException;
-import edu.fiuba.algo3.modelo.tablero.excepciones.PosicionFueraDelTableroException;
-import edu.fiuba.algo3.modelo.tablero.excepciones.TableroInvalidoException;
 
 public class Tablero {
     private Map<Posicion, Casilla> casillas = new HashMap<>();
@@ -43,8 +41,7 @@ public class Tablero {
     }
 
     public void agregarCasilla(Posicion posicion, Casilla casilla) {
-        casilla.ubicarseEn(posicion);
-        casillas.put(posicion,casilla);
+        casillas.put(posicion, casilla);
     }
 
     public boolean esIgualA(Tablero otro) {
@@ -78,6 +75,10 @@ public class Tablero {
         }
     }
 
+    public void verificarQueHayMechEn(Posicion origen) {
+        casillaEn(origen).verificarUnidadControlablePorJugador();
+    }
+
     public void contaminar(Posicion posicion) {
         casillaEn(posicion).contaminarUnidad();
     }
@@ -104,15 +105,24 @@ public class Tablero {
 
     public Posicion buscarPrimerImpactoDesdePosicionHipotetica(Posicion posicionActual, Posicion origenHipotetico, Direccion direccion) {
         Posicion actual = origenHipotetico.obtenerAdyacente(direccion);
-        while (!casillaEn(actual).detieneDisparos()) {
+        while (actual.equals(posicionActual) || !casillaEn(actual).detieneDisparos()) {
             actual = actual.obtenerAdyacente(direccion);
-            if(actual.equals(posicionActual)){
-                actual = actual.obtenerAdyacente(direccion);
-            }
         }
         return actual;
     }
-    
+
+    public Posicion posicionDe(Unidad unidad) {
+        for (Posicion posicion : casillas.keySet()) {
+            if (casillaEn(posicion).contiene(unidad)) {
+                return posicion;
+            }
+        }
+        throw new UnidadFueraDelTableroException();
+    }
+
+    public void atacarDesde(Posicion origen, Posicion objetivo) {
+        casillaEn(origen).suUnidadAtaca(origen, objetivo, this);
+    }
 
     public boolean unidadEstaEn(Unidad unidad, Posicion posicion) {
         return casillaEn(posicion).contiene(unidad);
@@ -188,10 +198,10 @@ public class Tablero {
 
     public void emergerUnidad(Posicion posicion, Vek vek) {
         if (!estaDentro(posicion)) {
-        throw new PosicionFueraDelTableroException(posicion);
-    }
+            throw new PosicionFueraDelTableroException(posicion);
+        }
         casillaEn(posicion).emergerUnidad(vek);
-    } 
+    }
 
     public List<Posicion> posicionesEdificios() {
         List<Posicion> posiciones = new ArrayList<>();
@@ -201,7 +211,7 @@ public class Tablero {
                 posiciones.add(posicion);
             }
         }
-
+        Collections.sort(posiciones);
         return posiciones;
     }
 
@@ -209,11 +219,9 @@ public class Tablero {
         List<Posicion> posiciones = new ArrayList<>();
 
         for (Posicion posicion : casillas.keySet()) {
-            if (casillaEn(posicion).tieneMech()) {
-                posiciones.add(posicion);
-            }
+            casillaEn(posicion).agregarPosicionSiContieneMech(posicion, posiciones);
         }
-
+        Collections.sort(posiciones);
         return posiciones;
     }
 }

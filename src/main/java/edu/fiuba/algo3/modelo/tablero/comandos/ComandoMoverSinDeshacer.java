@@ -18,4 +18,9 @@ public class ComandoMoverSinDeshacer implements Comando {
     public Comando registrarEnTurno(Comando nuevoMovimiento) {
         return this;
     }
+
+    @Override
+    public boolean permiteDeshacerEnElTurno() {
+        return false;
+    }
 }

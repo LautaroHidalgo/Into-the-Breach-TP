@@ -1,5 +1,7 @@
 package edu.fiuba.algo3.modelo.fases;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import edu.fiuba.algo3.modelo.tablero.*;
@@ -8,20 +10,20 @@ import edu.fiuba.algo3.modelo.unidades.vek.Vek;
 public class IAVek {
 
     public void actuar(Vek vek, Posicion origen, Tablero tablero, Turno turno) {
-
-        List<Posicion> posicionesPosibles = tablero.movimientosValidosDesde(origen);
+        List<Posicion> posicionesPosibles = new ArrayList<>(tablero.movimientosValidosDesde(origen));
         posicionesPosibles.add(origen);
+        Collections.sort(posicionesPosibles);
 
         if (intentarAtacarEdificio(vek, origen, posicionesPosibles, tablero, turno)) {
             return;
         } else if (intentarAtacarMech(vek, origen, posicionesPosibles, tablero, turno)) {
             return;
-        }else{
+        } else {
             acercarseAlEdificioMasCercano(origen, posicionesPosibles, tablero);
         }
     }
 
-    private boolean intentarAtacarEdificio(Vek vek, Posicion origen, List<Posicion> opcionesDeMovimiento,Tablero tablero, Turno turno) {
+    private boolean intentarAtacarEdificio(Vek vek, Posicion origen, List<Posicion> opcionesDeMovimiento, Tablero tablero, Turno turno) {
         List<Posicion> posicionesEdificios = tablero.posicionesEdificios();
         return intentarAtacar(vek, origen, opcionesDeMovimiento, posicionesEdificios, tablero, turno);
     }
@@ -32,10 +34,8 @@ public class IAVek {
     }
 
     private boolean intentarAtacar(Vek vek, Posicion origen, List<Posicion> opcionesDeMovimiento, List<Posicion> objetivos, Tablero tablero, Turno turno) {
-
-        for (Posicion posicion : opcionesDeMovimiento) {
-            for (Posicion objetivo : objetivos) {
-
+        for (Posicion objetivo : objetivos) {
+            for (Posicion posicion : opcionesDeMovimiento) {
                 if (vek.puedeAtacarDesde(tablero, origen, posicion, objetivo)) {
                     moverSiEsNecesario(origen, posicion, tablero);
                     turno.anunciarAtaqueVek(vek, posicion.direccionHacia(objetivo));
@@ -43,12 +43,10 @@ public class IAVek {
                 }
             }
         }
-
         return false;
     }
 
     private void acercarseAlEdificioMasCercano(Posicion origen, List<Posicion> posiciones, Tablero tablero) {
-
         List<Posicion> edificios = tablero.posicionesEdificios();
 
         if (edificios.isEmpty()) {
@@ -71,8 +69,7 @@ public class IAVek {
         return masCercana;
     }
 
-    private void moverSiEsNecesario(
-            Posicion origen, Posicion destino, Tablero tablero) {
+    private void moverSiEsNecesario(Posicion origen, Posicion destino, Tablero tablero) {
         if (!origen.equals(destino)) {
             tablero.moverUnidad(origen, destino);
         }

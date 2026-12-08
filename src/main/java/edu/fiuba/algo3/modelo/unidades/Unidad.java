@@ -1,9 +1,12 @@
 package edu.fiuba.algo3.modelo.unidades;
 
+import java.util.List;
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.Terreno.Terreno;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
+import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.comandos.*;
+import edu.fiuba.algo3.modelo.tablero.excepciones.AccionNoPermitidaException;
 import edu.fiuba.algo3.modelo.unidades.desplazamiento.Desplazamiento;
 import edu.fiuba.algo3.modelo.unidades.estadosalud.*;
 import edu.fiuba.algo3.modelo.unidades.estadoturno.Disponible;
@@ -18,7 +21,6 @@ public abstract class Unidad {
     private EstadoSalud estadoSalud = new Sano();
     private EstadoTurno estadoTurno = new Disponible();
     private final Desplazamiento desplazamiento;
-    protected Posicion posicion;
 
     protected Unidad(int vida, int movimientos, Desplazamiento desplazamiento) {
         this.vida = vida;
@@ -40,6 +42,10 @@ public abstract class Unidad {
 
     public Unidad sobreviviente() {
         return estaViva() ? this : new SinUnidad();
+    }
+
+    public void atacar(Posicion origen, Posicion objetivo, Tablero tablero) {
+        throw new AccionNoPermitidaException("No hay una unidad que pueda atacar en " + origen);
     }
 
     public void terminarEnAcido() {
@@ -105,17 +111,12 @@ public abstract class Unidad {
         estadoTurno = estadoTurno.registrarAtaque();
     }
 
-
     public int vida() {
         return vida;
     }
 
     public boolean puedeRecorrer(int movimientos) {
         return movimientos <= this.movimientos;
-    }
-
-    public void ubicarseEn(Posicion posicion) {
-        this.posicion = posicion;
     }
 
     public void recibirDanioPorColision() {
@@ -126,8 +127,11 @@ public abstract class Unidad {
         recibirDanio(DANIO_EMERGENCIA);
     }
 
-    public boolean esMech() {
-        return false;
+    public void verificarControlablePorJugador() {
+        throw new AccionNoPermitidaException("Solo se pueden controlar unidades Mech");
+    }
+
+    public void agregarPosicionDeMech(Posicion posicion, List<Posicion> posiciones) {
     }
 
     public boolean puedeTransitar(Terreno terreno){

@@ -18,8 +18,13 @@ public abstract class DisparoDirecto extends Arma {
 
         Direccion direccion = origen.direccionHacia(objetivo);
         Posicion impacto = tablero.buscarPrimerImpacto(origen, direccion);
-        
+
         return impacto.equals(objetivo) || !tablero.estaDentro(impacto);
+    }
+
+    @Override
+    public Posicion posicionImpacto(Tablero tablero, Posicion origen, Direccion direccion) {
+        return tablero.buscarPrimerImpacto(origen, direccion);
     }
 
     @Override
@@ -32,14 +37,14 @@ public abstract class DisparoDirecto extends Arma {
     protected abstract void aplicarEfectoSobre(Tablero tablero, Posicion posicion, Direccion direccion);
 
     @Override
-    public boolean alcanceDesdePosicionHipotetica(Tablero tablero, Posicion posicionActual, Posicion origenHipotetico, Posicion objetivo){
+    public boolean alcanceDesdePosicionHipotetica(Tablero tablero, Posicion posicionActual, Posicion origenHipotetico, Posicion objetivo) {
         if (!origenHipotetico.estaAlineadaCon(objetivo) || !tablero.estaDentro(objetivo)) {
             return false;
         }
 
         Direccion direccion = origenHipotetico.direccionHacia(objetivo);
         Posicion impacto = tablero.buscarPrimerImpactoDesdePosicionHipotetica(posicionActual, origenHipotetico, direccion);
-        
+
         return impacto.equals(objetivo) || !tablero.estaDentro(impacto);
     }
 }

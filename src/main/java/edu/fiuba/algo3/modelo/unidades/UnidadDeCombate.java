@@ -1,6 +1,7 @@
 package edu.fiuba.algo3.modelo.unidades;
 
 import edu.fiuba.algo3.modelo.armas.Arma;
+import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidades.desplazamiento.Desplazamiento;
@@ -14,8 +15,7 @@ public abstract class UnidadDeCombate extends Unidad {
         this.arma = arma;
     }
 
-    // Valida el estado del turno y la casilla por ejemplo el Agua antes de disparar
-    // recién después de disparar se registra el ataque.
+    @Override
     public void atacar(Posicion origen, Posicion objetivo, Tablero tablero) {
         verificarQuePuedeAtacar();
         tablero.verificarQueSePuedeAtacarDesde(origen);
@@ -23,7 +23,19 @@ public abstract class UnidadDeCombate extends Unidad {
         registrarAtaque();
     }
 
+    public Posicion posicionImpacto(Tablero tablero, Posicion origen, Direccion direccion) {
+        return arma.posicionImpacto(tablero, origen, direccion);
+    }
+
+    public void atacarEnDireccion(Posicion origen, Direccion direccion, Tablero tablero) {
+        Posicion objetivo = posicionImpacto(tablero, origen, direccion);
+        if (tablero.estaDentro(objetivo)) {
+            atacar(origen, objetivo, tablero);
+        }
+    }
+
     public boolean puedeAtacarDesde(Tablero tablero, Posicion actual, Posicion origen, Posicion objetivo) {
         return arma.alcanceDesdePosicionHipotetica(tablero, actual, origen, objetivo);
     }
+
 }
