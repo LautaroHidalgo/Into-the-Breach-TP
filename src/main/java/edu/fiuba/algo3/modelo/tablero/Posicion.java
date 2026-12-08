@@ -2,7 +2,7 @@ package edu.fiuba.algo3.modelo.tablero;
 
 import java.util.Objects;
 
-public class Posicion {
+public class Posicion implements Comparable<Posicion> {
 
     private final int fila;
     private final int columna;
@@ -20,11 +20,11 @@ public class Posicion {
         return Math.abs(fila - fil) + Math.abs(columna - col);
     }
 
-    public boolean esIgualA(Posicion otra){
+    public boolean esIgualA(Posicion otra) {
         return otra.compararme(fila, columna);
     }
 
-    private boolean compararme(int fil, int col){
+    private boolean compararme(int fil, int col) {
         return fila == fil && columna == col;
     }
 
@@ -41,12 +41,10 @@ public class Posicion {
         return Objects.hash(fila, columna);
     }
 
-    // no chequea los bordes eso lo hace el tablero
-    public Posicion obtenerAdyacente(Direccion direccion){
-        return direccion.desplazar(fila , columna);
+    public Posicion obtenerAdyacente(Direccion direccion) {
+        return direccion.desplazar(fila, columna);
     }
 
-    //misma fila o misma columna pero no la misma posición
     public boolean estaAlineadaCon(Posicion otra) {
         return otra.alineadaConCoordenadas(fila, columna);
     }
@@ -61,6 +59,14 @@ public class Posicion {
 
     private Direccion direccionDesde(int fil, int col) {
         return Direccion.entre(fil, col, fila, columna);
+    }
+
+    @Override
+    public int compareTo(Posicion otra) {
+        if (this.fila != otra.fila) {
+            return Integer.compare(this.fila, otra.fila);
+        }
+        return Integer.compare(this.columna, otra.columna);
     }
 
     @Override

@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Collections;
 
 import edu.fiuba.algo3.modelo.tablero.excepciones.*;
 import edu.fiuba.algo3.modelo.unidades.*;
@@ -39,8 +40,7 @@ public class Tablero {
     }
 
     public void agregarCasilla(Posicion posicion, Casilla casilla) {
-        casilla.ubicarseEn(posicion);
-        casillas.put(posicion,casilla);
+        casillas.put(posicion, casilla);
     }
 
     public boolean esIgualA(Tablero otro) {
@@ -75,9 +75,7 @@ public class Tablero {
     }
 
     public void verificarQueHayMechEn(Posicion origen) {
-        if (!casillaEn(origen).tieneMech()) {
-            throw new AccionNoPermitidaException("Solo se pueden controlar unidades Mech");
-        }
+        casillaEn(origen).verificarUnidadControlablePorJugador();
     }
 
     public void contaminar(Posicion posicion) {
@@ -106,11 +104,8 @@ public class Tablero {
 
     public Posicion buscarPrimerImpactoDesdePosicionHipotetica(Posicion posicionActual, Posicion origenHipotetico, Direccion direccion) {
         Posicion actual = origenHipotetico.obtenerAdyacente(direccion);
-        while (!casillaEn(actual).detieneDisparos()) {
+        while (actual.equals(posicionActual) || !casillaEn(actual).detieneDisparos()) {
             actual = actual.obtenerAdyacente(direccion);
-            if(actual.equals(posicionActual)){
-                actual = actual.obtenerAdyacente(direccion);
-            }
         }
         return actual;
     }
@@ -205,7 +200,7 @@ public class Tablero {
                 posiciones.add(posicion);
             }
         }
-
+        Collections.sort(posiciones);
         return posiciones;
     }
 
@@ -213,11 +208,9 @@ public class Tablero {
         List<Posicion> posiciones = new ArrayList<>();
 
         for (Posicion posicion : casillas.keySet()) {
-            if (casillaEn(posicion).tieneMech()) {
-                posiciones.add(posicion);
-            }
+            casillaEn(posicion).agregarPosicionSiContieneMech(posicion, posiciones);
         }
-
+        Collections.sort(posiciones);
         return posiciones;
     }
 }

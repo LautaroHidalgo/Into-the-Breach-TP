@@ -27,14 +27,14 @@ public abstract class Vek extends UnidadDeCombate {
 
     public void ejecutarAtaque(Tablero tablero) {
         if (estaViva()) {
-            anuncioDeAtaque.ejecutar(this, posicion, tablero);
+            anuncioDeAtaque.ejecutar(this, tablero.posicionDe(this), tablero);
         }
         anuncioDeAtaque = new SinAtaqueAnunciado();
     }
 
     public void agregarPosicionAtaqueAnunciado(Tablero tablero, List<Posicion> posiciones) {
         if (estaViva()) {
-            anuncioDeAtaque.agregarPosicionAnunciada(this, posicion, tablero, posiciones);
+            anuncioDeAtaque.agregarPosicionAnunciada(this, tablero.posicionDe(this), tablero, posiciones);
         }
     }
 
