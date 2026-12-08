@@ -2,6 +2,7 @@ package edu.fiuba.algo3.modelo.casilla.Terreno.Edificio;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.RedElectrica;
+import edu.fiuba.algo3.modelo.casilla.Transitibilidad.Transitabilidad;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
 interface EstadoEdificio {
@@ -11,4 +12,6 @@ interface EstadoEdificio {
     void recibirUnidadEmpujada(Edificio edificio, Unidad empujada, Casilla origen, Casilla destino);
 
     boolean estaIntacto();
+
+    Transitabilidad transitabilidad();
 }
