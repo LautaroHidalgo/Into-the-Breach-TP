@@ -4,14 +4,15 @@
 
 Trabajo Práctico número 2 de la materia Algoritmos y Programación III de FIUBA
 
-## Grupo {N}
+## Grupo 04
 
-* **Integrante 1** - [integrante1](https://github.com/integrante1)
-* **Integrante 2** - [integrante2](https://github.com/integrante2)
-* **Integrante 3** - [integrante3](https://github.com/integrante3)
-* **Integrante 4** - [integrante4](https://github.com/integrante4)
+* **Blanco Zamora, Martín** - [MartinBlancoZamora](https://github.com/MartinBlancoZamora)
+* **Codicetti, María Victoria** - [viccodicetti](https://github.com/viccodicetti)
+* **Hidalgo, Lautaro** - [LautaroHidalgo](https://github.com/LautaroHidalgo)
+* **Oliverio, Jazmín** - [Jazoliv](https://github.com/Jazoliv)
+* **Prato, Sebastián** - [SebastianPrato](https://github.com/SebastianPrato)
 
-Corrector: **{Corrector}**
+Corrector: **Santiago Valdez**
 
 ## Aplicación
 
