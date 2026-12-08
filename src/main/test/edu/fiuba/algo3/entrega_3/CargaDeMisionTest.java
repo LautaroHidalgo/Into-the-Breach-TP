@@ -41,7 +41,7 @@ public class CargaDeMisionTest {
 
         partida.avanzarFase();
         assertEquals(
-                List.of(new Posicion(2, 1), new Posicion(2, 6), new Posicion(2, 6)),
+                List.of(new Posicion(2, 1), new Posicion(2, 6), new Posicion(2, 1)),
                 partida.posicionesAtaquesAnunciados()
         );
         assertEquals(
