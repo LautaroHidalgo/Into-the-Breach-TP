@@ -11,4 +11,9 @@ public class Sano implements EstadoSalud {
     public EstadoSalud contaminar() {
         return new Contaminado();
     }
+
+    @Override
+    public boolean estaContaminado() {
+        return false;
+    }
 }

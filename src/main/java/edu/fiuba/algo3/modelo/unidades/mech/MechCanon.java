@@ -10,4 +10,5 @@ public class MechCanon extends Mech {
     public MechCanon() {
         super(VIDA, MOVIMIENTO, new Canon());
     }
+    @Override public String nombre() { return "MechCanon"; }
 }

@@ -10,4 +10,5 @@ public class Luciernaga extends Vek {
     public Luciernaga(){
         super(VIDA, MOVIMIENTO, new EscupitajoAcido(), new TerrestreVek());
     }
+    @Override public String nombre() { return "Luciernaga"; }
 }

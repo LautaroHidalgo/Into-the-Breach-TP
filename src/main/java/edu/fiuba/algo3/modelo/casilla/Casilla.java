@@ -146,4 +146,32 @@ public class Casilla {
     public void agregarPosicionSiContieneMech(Posicion posicion, List<Posicion> posiciones) {
         unidad.agregarPosicionDeMech(posicion, posiciones);
     }
+
+    public String nombreTerreno() {
+        return terreno.nombre();
+    }
+
+    public String nombreUnidad() {
+        return unidad.nombre();
+    }
+
+    public int vidaUnidad() {
+        return unidad.vida();
+    }
+
+    public boolean tieneUnidadContaminada() {
+        return unidad.estaContaminada();
+    }
+
+    public boolean suUnidadPuedeMoverseEnTurno() {
+        return unidad.puedeMoverseEnTurno();
+    }
+
+    public boolean suUnidadPuedeAtacarEnTurno() {
+        return suUnidadPuedeAtacar() && unidad.puedeAtacarEnTurno();
+    }
+
+    public boolean suUnidadAlcanzaObjetivo(Tablero tablero, Posicion origen, Posicion objetivo) {
+        return suUnidadPuedeAtacarEnTurno() && unidad.alcanzaObjetivo(tablero, origen, objetivo);
+    }
 }

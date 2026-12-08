@@ -241,4 +241,40 @@ public class Tablero {
                     "La unidad ya se encuentra posicionada en el tablero");
         }
     }
+
+    public String nombreTerrenoEn(Posicion posicion) {
+        return casillaEn(posicion).nombreTerreno();
+    }
+
+    public String nombreUnidadEn(Posicion posicion) {
+        return casillaEn(posicion).nombreUnidad();
+    }
+
+    public int vidaUnidadEn(Posicion posicion) {
+        return casillaEn(posicion).vidaUnidad();
+    }
+
+    public boolean unidadContaminadaEn(Posicion posicion) {
+        return casillaEn(posicion).tieneUnidadContaminada();
+    }
+
+    public boolean unidadPuedeMoverseEn(Posicion posicion) {
+        return casillaEn(posicion).suUnidadPuedeMoverseEnTurno();
+    }
+
+    public boolean unidadPuedeAtacarEn(Posicion posicion) {
+        return casillaEn(posicion).suUnidadPuedeAtacarEnTurno();
+    }
+
+    public List<Posicion> objetivosValidosDesde(Posicion origen) {
+        Casilla casillaOrigen = casillaEn(origen);
+        List<Posicion> objetivos = new ArrayList<>();
+        for (Posicion candidato : casillas.keySet()) {
+            if (casillaOrigen.suUnidadAlcanzaObjetivo(this, origen, candidato)) {
+                objetivos.add(candidato);
+            }
+        }
+        Collections.sort(objetivos);
+        return objetivos;
+    }
 }

@@ -49,5 +49,20 @@ public class SinUnidad extends Unidad{
     public boolean puedePosicionarse(Terreno terreno) {
         return true;
     }
+
+    @Override
+    public String nombre() {
+        return "";
+    }
+
+    @Override
+    public boolean puedeMoverseEnTurno() {
+        return false;
+    }
+
+    @Override
+    public boolean puedeAtacarEnTurno() {
+        return false;
+    }
 }
 

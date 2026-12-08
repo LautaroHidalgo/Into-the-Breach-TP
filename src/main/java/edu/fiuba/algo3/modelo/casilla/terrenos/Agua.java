@@ -8,6 +8,8 @@ public class Agua extends Terreno {
         super(new TransitabilidadPeligrosa());
     }
 
+    @Override public String nombre() { return "Agua"; }
+
     @Override
     public void aplicarEfecto(Unidad unidad) {
         unidad.terminarEnAgua();

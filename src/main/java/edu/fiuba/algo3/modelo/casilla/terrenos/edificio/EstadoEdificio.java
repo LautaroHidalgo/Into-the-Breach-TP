@@ -14,4 +14,6 @@ interface EstadoEdificio {
     boolean estaIntacto();
 
     Transitabilidad transitabilidad();
+
+    String nombre();
 }

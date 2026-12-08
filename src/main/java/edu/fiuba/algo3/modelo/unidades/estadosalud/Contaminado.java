@@ -13,4 +13,9 @@ public class Contaminado implements EstadoSalud {
     public EstadoSalud contaminar() {
         return this;
     }
+
+    @Override
+    public boolean estaContaminado() {
+        return true;
+    }
 }

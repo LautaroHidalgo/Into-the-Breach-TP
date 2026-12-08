@@ -36,4 +36,6 @@ public class Edificio extends Terreno {
     public boolean esEdificioIntacto() {
         return estado.estaIntacto();
     }
+
+    @Override public String nombre() { return estado.nombre(); }
 }

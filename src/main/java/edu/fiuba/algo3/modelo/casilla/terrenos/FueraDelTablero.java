@@ -7,4 +7,6 @@ public class FueraDelTablero extends Terreno {
     public FueraDelTablero() {
         super(new TransitabilidadNula());
     }
+
+    @Override public String nombre() { return "FueraDelTablero"; }
 }

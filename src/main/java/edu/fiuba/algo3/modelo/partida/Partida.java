@@ -86,6 +86,42 @@ public class Partida {
         return tablero.movimientosValidosDesde(origen);
     }
 
+    public int cantidadTotalDeTurnos() {
+        return CANTIDAD_DE_TURNOS;
+    }
+
+    public String terrenoEn(Posicion posicion) {
+        return tablero.nombreTerrenoEn(posicion);
+    }
+
+    public boolean hayUnidadEn(Posicion posicion) {
+        return tablero.estaOcupada(posicion);
+    }
+
+    public String unidadEn(Posicion posicion) {
+        return tablero.nombreUnidadEn(posicion);
+    }
+
+    public int vidaUnidadEn(Posicion posicion) {
+        return tablero.vidaUnidadEn(posicion);
+    }
+
+    public boolean estaContaminadaEn(Posicion posicion) {
+        return tablero.unidadContaminadaEn(posicion);
+    }
+
+    public boolean unidadPuedeMoverseEn(Posicion posicion) {
+        return tablero.unidadPuedeMoverseEn(posicion);
+    }
+
+    public boolean unidadPuedeAtacarEn(Posicion posicion) {
+        return tablero.unidadPuedeAtacarEn(posicion);
+    }
+
+    public List<Posicion> objetivosValidosDesde(Posicion origen) {
+        return tablero.objetivosValidosDesde(origen);
+    }
+
     //lo que hace cada fase (solo lo usan los estados)
 
     void ejecutarFaseVek() {

@@ -12,7 +12,12 @@ public abstract class EstadoTurno {
     public EstadoTurno registrarAtaque() {
         return new Agotado();
     }
-}
 
-// registrarMovimiento y deshacerMovimiento pasan a ser abstractos para que cada estado
-// defina su propia transición, dejando solo el comportamiento comun de ataque.
+    public boolean puedeMoverse() {
+        return false;
+    }
+
+    public boolean puedeAtacar() {
+        return true;
+    }
+}

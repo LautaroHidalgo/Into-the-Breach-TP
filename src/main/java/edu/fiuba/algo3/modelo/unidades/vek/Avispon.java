@@ -12,5 +12,6 @@ public class Avispon extends Vek {
     public Avispon() {
         super(VIDA, MOVIMIENTO, new Golpe(DANIO_PICADURA), new Volador());
     }
+    @Override public String nombre() { return "Avispon"; }
 
 }

@@ -38,4 +38,9 @@ public abstract class UnidadDeCombate extends Unidad {
         return arma.alcanceDesdePosicionHipotetica(tablero, actual, origen, objetivo);
     }
 
+    @Override
+    public boolean alcanzaObjetivo(Tablero tablero, Posicion origen, Posicion objetivo) {
+        return arma.alcanza(tablero, origen, objetivo);
+    }
+
 }

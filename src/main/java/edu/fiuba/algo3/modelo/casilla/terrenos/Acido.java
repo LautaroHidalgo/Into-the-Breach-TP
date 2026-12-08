@@ -9,6 +9,8 @@ public class Acido extends Terreno {
         super(new TransitabilidadPeligrosa());
     }
 
+    @Override public String nombre() { return "Acido"; }
+
     @Override
     public void aplicarEfecto(Unidad unidad) {
         unidad.terminarEnAcido();

@@ -10,4 +10,5 @@ public class MechArtilleria extends Mech{
     public MechArtilleria() {
         super(VIDA, MOVIMIENTO, new Artilleria());
     }
+    @Override public String nombre() { return "MechArtilleria"; }
 }

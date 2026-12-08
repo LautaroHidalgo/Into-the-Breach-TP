@@ -6,4 +6,6 @@ public class Suelo extends Terreno {
     public Suelo() {
         super(new TransitabilidadLibre());
     }
+
+    @Override public String nombre() { return "Suelo"; }
 }

@@ -12,6 +12,8 @@ public abstract class Terreno {
         this.transitabilidad = transitabilidad;
     }
 
+    public abstract String nombre();
+
     protected Transitabilidad transitabilidad() {
         return transitabilidad;
     }

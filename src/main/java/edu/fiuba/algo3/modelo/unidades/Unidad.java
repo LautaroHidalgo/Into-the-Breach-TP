@@ -145,4 +145,22 @@ public abstract class Unidad {
     public boolean puedeSobrevolarUnidades() {
         return desplazamiento.puedeSobrevolarUnidades();
     }
+
+    public abstract String nombre();
+
+    public boolean estaContaminada() {
+        return estadoSalud.estaContaminado();
+    }
+
+    public boolean puedeMoverseEnTurno() {
+        return estadoTurno.puedeMoverse();
+    }
+
+    public boolean puedeAtacarEnTurno() {
+        return estadoTurno.puedeAtacar();
+    }
+
+    public boolean alcanzaObjetivo(Tablero tablero, Posicion origen, Posicion objetivo) {
+        return false;
+    }
 }

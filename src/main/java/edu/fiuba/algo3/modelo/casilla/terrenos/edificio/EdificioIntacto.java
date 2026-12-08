@@ -32,4 +32,6 @@ class EdificioIntacto implements EstadoEdificio {
     public Transitabilidad transitabilidad() {
         return transitabilidad;
     }
+
+    @Override public String nombre() { return "Edificio"; }
 }

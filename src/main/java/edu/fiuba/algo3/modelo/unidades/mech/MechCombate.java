@@ -9,4 +9,5 @@ public class MechCombate extends Mech {
     public MechCombate() {
         super(VIDA, MOVIMIENTO, new Puno());
     }
+    @Override public String nombre() { return "MechCombate"; }
 }

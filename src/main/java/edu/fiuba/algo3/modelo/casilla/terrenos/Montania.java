@@ -9,4 +9,6 @@ public class Montania extends Terreno{
     public Montania() {
         super(new TransitabilidadObstaculo());
     }
+
+    @Override public String nombre() { return "Montania"; }
 }

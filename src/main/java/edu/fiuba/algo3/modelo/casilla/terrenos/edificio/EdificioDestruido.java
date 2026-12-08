@@ -29,4 +29,6 @@ class EdificioDestruido implements EstadoEdificio {
     public Transitabilidad transitabilidad() {
         return transitabilidad;
     }
+
+    @Override public String nombre() { return "EdificioDestruido"; }
 }

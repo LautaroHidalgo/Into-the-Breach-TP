@@ -12,4 +12,5 @@ public class Saltador extends Vek {
     public Saltador() {
         super(VIDA, MOVIMIENTO, new Golpe(DANIO_MORDIDA), new TerrestreVek());
     }
+    @Override public String nombre() { return "Saltador"; }
 }
