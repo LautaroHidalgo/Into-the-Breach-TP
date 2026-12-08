@@ -144,4 +144,33 @@ public class DeshacerMovimientoTest {
         assertTrue(tablero.unidadEstaEn(mech1, origenMech1));
         assertFalse(tablero.estaOcupada(posicionTrasEmpuje));
     }
+
+    @Test
+    public void noSePuedeDeshacerSiOtraUnidadOcupoLaCasillaDeOrigen() {
+        // ARRANGE
+        File mapa = new File("src/main/mapas/mapaSinObstaculos.csv");
+        Tablero tablero = new Tablero(mapa, new RedElectrica());
+        Turno turno = new Turno(tablero);
+
+        Posicion origenMechA = new Posicion(3, 3);
+        Posicion destinoMechA = new Posicion(3, 5);
+        Posicion origenMechB = new Posicion(3, 2);
+
+        MechCombate mechA = new MechCombate();
+        MechCanon mechB = new MechCanon();
+        tablero.posicionarUnidad(origenMechA, mechA);
+        tablero.posicionarUnidad(origenMechB, mechB);
+
+        // ACT
+        turno.moverUnidad(origenMechA, destinoMechA);
+        turno.moverUnidad(origenMechB, origenMechA);
+
+        // ASSERT
+        assertThrows(
+                MovimientoNoPermitidoException.class,
+                () -> turno.deshacerMovimiento(destinoMechA)
+        );
+        assertTrue(tablero.unidadEstaEn(mechA, destinoMechA));
+        assertTrue(tablero.unidadEstaEn(mechB, origenMechA));
+    }
 }

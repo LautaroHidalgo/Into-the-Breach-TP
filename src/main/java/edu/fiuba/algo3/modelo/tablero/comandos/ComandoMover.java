@@ -1,6 +1,7 @@
 package edu.fiuba.algo3.modelo.tablero.comandos;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
+import edu.fiuba.algo3.modelo.tablero.excepciones.MovimientoNoPermitidoException;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.unidades.estadosalud.EstadoSalud;
 
@@ -26,6 +27,9 @@ public class ComandoMover implements Comando {
 
     @Override
     public void deshacer(Casilla casillaActual) {
+        if (origen.ocupada()) {
+            throw new MovimientoNoPermitidoException("No se puede deshacer: la casilla original está ocupada");
+        }
         unidad.deshacerMovimiento(estadoSaludPrevio);
         casillaActual.liberar();
         origen.recibirUnidad(unidad);
