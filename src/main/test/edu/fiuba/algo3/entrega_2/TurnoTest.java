@@ -24,10 +24,10 @@ public class TurnoTest {
         Tablero tablero = new Tablero(mapa, new RedElectrica());
         Turno turno = new Turno(tablero);
 
-        Posicion posInicialMech = new Posicion(1, 1);
-        Posicion posPaso1 = new Posicion(1, 2);
-        Posicion posPaso2 = new Posicion(1, 3);
-        Posicion posVek = new Posicion(1, 4);
+        Posicion posInicialMech = new Posicion(1, 2);
+        Posicion posPaso1 = new Posicion(1, 3);
+        Posicion posPaso2 = new Posicion(1, 4);
+        Posicion posVek = new Posicion(1, 5);
 
         MechCombate mech = new MechCombate();
         Saltador vek = new Saltador();

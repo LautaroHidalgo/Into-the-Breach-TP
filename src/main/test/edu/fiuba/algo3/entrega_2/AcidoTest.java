@@ -7,7 +7,9 @@ import edu.fiuba.algo3.modelo.unidades.mech.MechCanon;
 import edu.fiuba.algo3.modelo.unidades.mech.MechCombate;
 import edu.fiuba.algo3.modelo.unidades.vek.Avispon;
 import edu.fiuba.algo3.modelo.unidades.vek.Luciernaga;
+import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.RedElectrica;
+import edu.fiuba.algo3.modelo.casilla.Terreno.Acido;
 import edu.fiuba.algo3.modelo.tablero.*;
 
 import java.io.File;
@@ -86,21 +88,20 @@ public class AcidoTest {
     }
 
     @Test
-    public void ubicarUnaUnidadSobreElAcidoNoLaContamina() {
-        //ARRANGE
-        File mapa = new File("src/main/mapas/mapaTestAcido.csv");
-        Tablero tablero = new Tablero(mapa, new RedElectrica());
-
+    public void posicionarUnMechSobreAcidoLoContamina() {
+        Tablero tablero = new Tablero();
         Posicion posicionAcido = new Posicion(1, 4);
-        Luciernaga luciernaga = new Luciernaga();
 
-        tablero.posicionarUnidad(posicionAcido, luciernaga);
+        tablero.agregarCasilla(posicionAcido,
+                new Casilla(new Acido()));
 
-        //ACT
-        luciernaga.recibirDanio(1);
+        MechCombate mech = new MechCombate();
 
-        //ASSERT
-        assertEquals(2, luciernaga.vida());
+        tablero.posicionarUnidad(posicionAcido, mech);
+        mech.recibirDanio(1);
+
+        assertTrue(tablero.unidadEstaEn(mech, posicionAcido));
+        assertEquals(1, mech.vida());
     }
 
     @Test

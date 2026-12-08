@@ -5,6 +5,7 @@ import java.util.List;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.comandos.*;
+import edu.fiuba.algo3.modelo.tablero.excepciones.AccionNoPermitidaException;
 import edu.fiuba.algo3.modelo.unidades.SinUnidad;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.unidades.desplazamiento.Desplazamiento;
@@ -127,7 +128,10 @@ public class Casilla {
             unidad.recibirDanioPorEmergencia();
             retirarUnidadSiMurio();
         } else {
-            recibirUnidad(vek);
+            if (!terreno.esTransitablePorUnidadTerrestre()) {
+              throw new AccionNoPermitidaException("Terreno invalido para emergencia");
+            }
+            recibirUnidadQueLlega(vek);
         }
     }
 

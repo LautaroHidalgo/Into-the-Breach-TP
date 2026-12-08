@@ -62,7 +62,16 @@ public class Tablero {
         if (!estaDentro(posicion)) {
             throw new PosicionFueraDelTableroException(posicion);
         }
-        casillaEn(posicion).recibirUnidad(unidad);
+        Casilla casilla = casillaEn(posicion);
+
+        verificarUnidadNoPosicionada(unidad);
+        
+        if (!casilla.suUnidadPuedePosicionarseEn(unidad)) {
+            throw new AccionNoPermitidaException(
+                    "Posicionamiento invalido");
+        }
+
+        casilla.recibirUnidadQueLlega(unidad);
     }
 
     private Casilla casillaEn(Posicion posicion) {
@@ -223,5 +232,13 @@ public class Tablero {
         }
         Collections.sort(posiciones);
         return posiciones;
+    }
+
+    private void verificarUnidadNoPosicionada(Unidad unidad) {
+        if (casillas.values().stream()
+                .anyMatch(casilla -> casilla.contiene(unidad))) {
+            throw new AccionNoPermitidaException(
+                    "La unidad ya se encuentra posicionada en el tablero");
+        }
     }
 }

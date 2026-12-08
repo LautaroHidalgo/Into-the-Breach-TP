@@ -7,9 +7,12 @@ import org.junit.jupiter.api.Test;
 import java.io.File;
 import java.io.IOException;
 
+import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.RedElectrica;
+import edu.fiuba.algo3.modelo.casilla.Terreno.Acido;
 import edu.fiuba.algo3.modelo.tablero.*;
 import edu.fiuba.algo3.modelo.unidades.mech.MechCombate;
+import edu.fiuba.algo3.modelo.unidades.vek.Luciernaga;
 import edu.fiuba.algo3.repositorios.LectorEmergenciasJSON;
 import edu.fiuba.algo3.modelo.fases.*;
 
@@ -66,5 +69,23 @@ public class EmergenciaTest {
         assertTrue(tablero.unidadEstaEn(mech, posicionEmergencia));
         assertTrue(tablero.estaOcupada(new Posicion(4, 5)));
         assertTrue(tablero.estaOcupada(new Posicion(2, 6)));
+    }
+
+    @Test
+    public void unVekTerrestreQueEmergeSobreAcidoQuedaContaminado() {
+        // ARRANGE
+        Tablero tablero = new Tablero();
+        Posicion posicionAcido = new Posicion(1, 4);
+
+        tablero.agregarCasilla(posicionAcido, new Casilla(new Acido()));
+        Luciernaga luciernaga = new Luciernaga();
+
+        // ACT
+        tablero.emergerUnidad(posicionAcido, luciernaga);
+        luciernaga.recibirDanio(1);
+
+        // ASSERT
+        assertTrue(tablero.unidadEstaEn(luciernaga, posicionAcido));
+        assertEquals(1, luciernaga.vida());
     }
 }

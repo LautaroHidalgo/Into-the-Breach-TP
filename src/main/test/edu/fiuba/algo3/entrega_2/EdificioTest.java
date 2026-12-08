@@ -86,6 +86,8 @@ public class EdificioTest {
 
         // ASSERT
         assertEquals(4, redElectrica.getEnergia());
+        assertTrue(tablero.unidadEstaEn(unidad, origen));
+        assertEquals(1, unidad.vida());
     }
 
     @Test
@@ -187,5 +189,14 @@ public class EdificioTest {
 
         // ASSERT
         assertEquals(3, redElectrica.getEnergia());
+    }
+
+    @Test
+    public void unEdificioDestruidoNoBloqueaDisparos() {
+        Casilla casillaConEdificio = new Casilla(new Edificio(redElectrica));
+
+        casillaConEdificio.recibirAtaque(1);
+
+        assertFalse(casillaConEdificio.detieneDisparos());
     }
 }

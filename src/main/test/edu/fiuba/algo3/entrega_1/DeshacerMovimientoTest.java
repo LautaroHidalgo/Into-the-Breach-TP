@@ -125,10 +125,10 @@ public class DeshacerMovimientoTest {
         File mapa = new File("src/main/mapas/mapaParaMovimiento.csv");
         Tablero tablero = new Tablero(mapa, new RedElectrica());
         Turno turno = new Turno(tablero);
-        Posicion origenMech1 = new Posicion(1, 2);
-        Posicion destinoMech1 = new Posicion(1, 3);
-        Posicion posicionTrasEmpuje = new Posicion(1, 4);
-        Posicion posMech2 = new Posicion(1, 1);
+        Posicion origenMech1 = new Posicion(1, 3);
+        Posicion destinoMech1 = new Posicion(1, 4);
+        Posicion posicionTrasEmpuje = new Posicion(1, 5);
+        Posicion posMech2 = new Posicion(1, 2);
 
         MechCombate mech1 = new MechCombate();
         MechCanon mech2 = new MechCanon();
