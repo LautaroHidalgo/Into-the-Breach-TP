@@ -2,12 +2,9 @@ package edu.fiuba.algo3.modelo.casilla.Terreno.Edificio;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.RedElectrica;
-import edu.fiuba.algo3.modelo.casilla.Transitibilidad.Transitabilidad;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
 interface EstadoEdificio {
-
-    Transitabilidad transitabilidad();
 
     EstadoEdificio recibirAtaque(int danio, RedElectrica redElectrica);
 

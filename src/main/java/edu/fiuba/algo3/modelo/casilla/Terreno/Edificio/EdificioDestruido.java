@@ -7,13 +7,6 @@ import edu.fiuba.algo3.modelo.unidades.Unidad;
 
 class EdificioDestruido implements EstadoEdificio {
 
-    private final Transitabilidad transitabilidad = new TransitabilidadLibre();
-
-    
-    public Transitabilidad transitabilidad() {
-        return transitabilidad;
-    }
-
     @Override
     public EstadoEdificio recibirAtaque(int danio, RedElectrica redElectrica) {
         return this;

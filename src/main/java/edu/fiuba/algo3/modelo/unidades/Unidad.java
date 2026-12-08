@@ -137,4 +137,8 @@ public abstract class Unidad {
     public boolean puedePosicionarse(Terreno terreno){
         return this.desplazamiento.puedePosicionarse(terreno);
     };
+
+    public boolean puedeSobrevolarUnidades() {
+        return desplazamiento.puedeSobrevolarUnidades();
+    }
 }

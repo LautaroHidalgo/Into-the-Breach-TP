@@ -25,6 +25,10 @@ public class Terrestre implements Desplazamiento {
     }
 
     public boolean puedePosicionarse(Terreno terreno){
-        return terreno.permiteFinalizarMovimientoTerrestre();
+        return terreno.permiteFinalizarMovimientoMech();
+    }
+
+    public boolean puedeSobrevolarUnidades() {
+        return false;
     }
 }

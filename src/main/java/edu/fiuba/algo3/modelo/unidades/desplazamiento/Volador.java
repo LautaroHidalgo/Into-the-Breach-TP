@@ -29,4 +29,8 @@ public class Volador implements Desplazamiento {
     public boolean puedePosicionarse(Terreno terreno) {
         return terreno.permiteFinalizarMovimientoVolador();
     }
+
+    public boolean puedeSobrevolarUnidades() {
+        return true;
+    }
 }

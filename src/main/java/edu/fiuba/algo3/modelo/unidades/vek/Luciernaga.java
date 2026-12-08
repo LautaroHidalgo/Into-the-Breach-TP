@@ -1,6 +1,6 @@
 package edu.fiuba.algo3.modelo.unidades.vek;
 import edu.fiuba.algo3.modelo.armas.EscupitajoAcido;
-import edu.fiuba.algo3.modelo.unidades.desplazamiento.Terrestre;
+import edu.fiuba.algo3.modelo.unidades.desplazamiento.TerrestreVek;
 
 public class Luciernaga extends Vek {
 
@@ -8,6 +8,6 @@ public class Luciernaga extends Vek {
     public static final int MOVIMIENTO = 2;
 
     public Luciernaga(){
-        super(VIDA, MOVIMIENTO, new EscupitajoAcido(), new Terrestre());
+        super(VIDA, MOVIMIENTO, new EscupitajoAcido(), new TerrestreVek());
     }
 }

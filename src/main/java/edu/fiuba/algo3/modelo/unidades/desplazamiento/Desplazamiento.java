@@ -13,4 +13,6 @@ public interface Desplazamiento {
     boolean puedeTransitar(Terreno terreno);
 
     boolean puedePosicionarse(Terreno terreno);
+
+    boolean puedeSobrevolarUnidades();
 }

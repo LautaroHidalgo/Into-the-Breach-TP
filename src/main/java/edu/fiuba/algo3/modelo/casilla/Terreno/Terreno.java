@@ -16,11 +16,6 @@ public class Terreno {
         return this.getClass() == otroTerreno.getClass();
     }
 
-    public boolean esTransitable(Unidad unidadRecibida) {
-        return false;
-    }
-
-
     public void recibirAtaque(int danio) {
     }
 
@@ -45,19 +40,23 @@ public class Terreno {
     }
 
     public boolean esTransitablePorUnidadTerrestre() {
-        return false;
+        return transitabilidad.esTransitablePorUnidadTerrestre();
     }
 
     public boolean esTransitablePorUnidadVoladora() {
-        return false;
+        return transitabilidad.esTransitablePorUnidadVoladora();
     }
 
-    public boolean permiteFinalizarMovimientoTerrestre() {
-        return false;
+    public boolean permiteFinalizarMovimientoMech() {
+        return transitabilidad.permiteFinalizarMovimientoMech();
+    }
+
+    public boolean permiteFinalizarMovimientoVekTerrestre() {
+        return transitabilidad.permiteFinalizarMovimientoVekTerrestre();
     }
 
     public boolean permiteFinalizarMovimientoVolador() {
-        return false;
+        return transitabilidad.permiteFinalizarMovimientoVolador();
     }
 }
 

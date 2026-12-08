@@ -8,12 +8,6 @@ import edu.fiuba.algo3.modelo.unidades.Unidad;
 class EdificioIntacto implements EstadoEdificio {
 
     private static final int DANIO_A_LA_RED = 1;
-    private final Transitabilidad transitabilidad = new TransitabilidadObstaculo();
-
-
-    public Transitabilidad transitabilidad() {
-        return transitabilidad;
-    }
 
     @Override
     public EstadoEdificio recibirAtaque(int danio, RedElectrica redElectrica) {

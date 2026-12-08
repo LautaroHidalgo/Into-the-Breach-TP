@@ -17,7 +17,7 @@ public class MovimientoUnidadTest {
 
 
     @Test
-    public void unVekTerrestreNoPuedeTransitarPorAgua() {
+    public void unVekTerrestreNoPuedeFinalizarSuMovimientoEnAgua() {
         Tablero tablero = new Tablero(new File("src/main/mapas/mapaSinObstaculos.csv"), new RedElectrica());
 
         Saltador saltador = new Saltador();

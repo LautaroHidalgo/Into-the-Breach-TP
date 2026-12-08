@@ -33,9 +33,9 @@ public class Casilla {
         unidadRecibida.ubicarseEn(this.posicion);
     }
 
-    //Determina si la casilla puede recibir un tipo de unidad.
-    public boolean puedeRecibirUnidad(Unidad unidadRecibida){
-        return esTransitable(unidadRecibida) && !ocupada();
+    public boolean puedeRecibirUnidad(Unidad unidadRecibida) {
+        return esTransitable(unidadRecibida)  && 
+            (!ocupada() || unidadRecibida.puedeSobrevolarUnidades());
     }
 
     public boolean esTransitable(Unidad unidadRecibida) {
@@ -44,7 +44,7 @@ public class Casilla {
     }
 
     public boolean suUnidadPuedePosicionarseEn(Casilla siguienteCasilla) {
-        return siguienteCasilla.suUnidadPuedePosicionarseEn(unidad);
+        return !ocupada()  && siguienteCasilla.suUnidadPuedePosicionarseEn(unidad);
     }
 
     public boolean suUnidadPuedePosicionarseEn(Unidad unidadRecibida) {
