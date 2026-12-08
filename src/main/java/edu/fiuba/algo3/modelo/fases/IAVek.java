@@ -1,7 +1,7 @@
 package edu.fiuba.algo3.modelo.fases;
 
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 import edu.fiuba.algo3.modelo.tablero.*;
@@ -12,7 +12,10 @@ public class IAVek {
     public void actuar(Vek vek, Posicion origen, Tablero tablero, Turno turno) {
         List<Posicion> posicionesPosibles = new ArrayList<>(tablero.movimientosValidosDesde(origen));
         posicionesPosibles.add(origen);
-        Collections.sort(posicionesPosibles);
+        posicionesPosibles.sort(
+                Comparator.comparingInt(origen::distanciaACelda)
+                        .thenComparing(Comparator.naturalOrder())
+        );
 
         if (intentarAtacarEdificio(vek, origen, posicionesPosibles, tablero, turno)) {
             return;

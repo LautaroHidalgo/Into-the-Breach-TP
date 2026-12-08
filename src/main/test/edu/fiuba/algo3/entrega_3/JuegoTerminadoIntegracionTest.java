@@ -236,7 +236,7 @@ public class JuegoTerminadoIntegracionTest {
         // ARRANGE
         RedElectrica red = new RedElectrica();
         Tablero tablero = new Tablero(new File("src/main/mapas/mapaSinObstaculos.csv"), red);
-        Posicion casillaEmergencia = new Posicion(1, 1);
+        Posicion casillaEmergencia = new Posicion(3, 3);
 
         MechCanon mechCanon = new MechCanon();
         Saltador saltador = new Saltador();
@@ -246,14 +246,14 @@ public class JuegoTerminadoIntegracionTest {
         Partida partida = new Partida(tablero, red, List.of(saltador),
                 Map.of(1, Map.of(casillaEmergencia, "Luciernaga")));
 
-        // ACT
+        // ACT: el Saltador se acerca 1 paso a (3, 2); el Cañón lo deja en 1 de vida y lo empuja a la emergencia (3, 3)
         partida.avanzarFase();
-        partida.atacar(new Posicion(3, 1), new Posicion(2, 1));
+        partida.atacar(new Posicion(3, 1), new Posicion(3, 2));
         partida.avanzarFase();
         partida.avanzarFase();
         partida.avanzarFase(); // Emergencia
 
-        // ASSERT
+        // ASSERT: el Saltador murió bloqueando, la Luciérnaga no emergió y solo cuenta 1 Vek eliminado
         assertFalse(saltador.estaViva());
         assertFalse(tablero.estaOcupada(casillaEmergencia));
         assertEquals(1, partida.vekEliminados());
