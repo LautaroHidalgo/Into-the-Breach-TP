@@ -1,7 +1,7 @@
-package edu.fiuba.algo3.modelo.casilla.Terreno;
+package edu.fiuba.algo3.modelo.casilla.terrenos;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
-import edu.fiuba.algo3.modelo.casilla.Transitibilidad.Transitabilidad;
+import edu.fiuba.algo3.modelo.casilla.transitabilidad.Transitabilidad;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
 public abstract class Terreno {

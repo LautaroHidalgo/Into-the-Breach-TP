@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Set;
 
 import edu.fiuba.algo3.modelo.casilla.*;
-import edu.fiuba.algo3.modelo.casilla.Terreno.Edificio.Edificio;
+import edu.fiuba.algo3.modelo.casilla.terrenos.edificio.Edificio;
 import edu.fiuba.algo3.modelo.tablero.*;
 import edu.fiuba.algo3.modelo.fases.*;
 import edu.fiuba.algo3.modelo.unidades.vek.*;

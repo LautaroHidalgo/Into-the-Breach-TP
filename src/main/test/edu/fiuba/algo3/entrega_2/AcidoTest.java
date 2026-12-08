@@ -9,7 +9,7 @@ import edu.fiuba.algo3.modelo.unidades.vek.Avispon;
 import edu.fiuba.algo3.modelo.unidades.vek.Luciernaga;
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.RedElectrica;
-import edu.fiuba.algo3.modelo.casilla.Terreno.Acido;
+import edu.fiuba.algo3.modelo.casilla.terrenos.Acido;
 import edu.fiuba.algo3.modelo.tablero.*;
 
 import java.io.File;

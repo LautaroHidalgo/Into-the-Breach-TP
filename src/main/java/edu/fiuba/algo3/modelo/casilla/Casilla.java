@@ -1,6 +1,6 @@
 package edu.fiuba.algo3.modelo.casilla;
 
-import edu.fiuba.algo3.modelo.casilla.Terreno.Terreno;
+import edu.fiuba.algo3.modelo.casilla.terrenos.Terreno;
 import java.util.List;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;

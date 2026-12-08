@@ -1,4 +1,4 @@
-package edu.fiuba.algo3.modelo.casilla.Transitibilidad;
+package edu.fiuba.algo3.modelo.casilla.transitabilidad;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.unidades.Unidad;

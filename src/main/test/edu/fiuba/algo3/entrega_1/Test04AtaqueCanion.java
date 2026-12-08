@@ -3,7 +3,7 @@ package edu.fiuba.algo3.entrega_1;
 import edu.fiuba.algo3.modelo.armas.ObjetivoInvalidoException;
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.RedElectrica;
-import edu.fiuba.algo3.modelo.casilla.Terreno.Montania;
+import edu.fiuba.algo3.modelo.casilla.terrenos.Montania;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidades.mech.MechCanon;

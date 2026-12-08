@@ -1,6 +1,6 @@
-package edu.fiuba.algo3.modelo.casilla.Terreno;
+package edu.fiuba.algo3.modelo.casilla.terrenos;
 
-import edu.fiuba.algo3.modelo.casilla.Transitibilidad.TransitabilidadPeligrosa;
+import edu.fiuba.algo3.modelo.casilla.transitabilidad.TransitabilidadPeligrosa;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
 public class Acido extends Terreno {

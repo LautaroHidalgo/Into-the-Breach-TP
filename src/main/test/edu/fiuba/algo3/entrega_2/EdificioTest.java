@@ -1,9 +1,9 @@
 package edu.fiuba.algo3.entrega_2;
 
 import edu.fiuba.algo3.modelo.casilla.*;
-import edu.fiuba.algo3.modelo.casilla.Terreno.Montania;
-import edu.fiuba.algo3.modelo.casilla.Terreno.Suelo;
-import edu.fiuba.algo3.modelo.casilla.Terreno.Edificio.Edificio;
+import edu.fiuba.algo3.modelo.casilla.terrenos.Montania;
+import edu.fiuba.algo3.modelo.casilla.terrenos.Suelo;
+import edu.fiuba.algo3.modelo.casilla.terrenos.edificio.Edificio;
 import edu.fiuba.algo3.modelo.tablero.Direccion;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;

@@ -1,9 +1,9 @@
-package edu.fiuba.algo3.modelo.casilla.Terreno.Edificio;
+package edu.fiuba.algo3.modelo.casilla.terrenos.edificio;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.RedElectrica;
-import edu.fiuba.algo3.modelo.casilla.Transitibilidad.Transitabilidad;
-import edu.fiuba.algo3.modelo.casilla.Transitibilidad.TransitabilidadObstaculo;
+import edu.fiuba.algo3.modelo.casilla.transitabilidad.Transitabilidad;
+import edu.fiuba.algo3.modelo.casilla.transitabilidad.TransitabilidadObstaculo;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
 class EdificioIntacto implements EstadoEdificio {

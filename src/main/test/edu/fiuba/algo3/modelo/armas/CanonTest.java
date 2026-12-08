@@ -2,8 +2,8 @@ package edu.fiuba.algo3.modelo.armas;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.RedElectrica;
-import edu.fiuba.algo3.modelo.casilla.Terreno.Agua;
-import edu.fiuba.algo3.modelo.casilla.Terreno.Edificio.Edificio;
+import edu.fiuba.algo3.modelo.casilla.terrenos.Agua;
+import edu.fiuba.algo3.modelo.casilla.terrenos.edificio.Edificio;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.unidades.vek.Luciernaga;

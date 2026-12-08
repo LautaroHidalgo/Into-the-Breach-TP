@@ -1,5 +1,5 @@
-package edu.fiuba.algo3.modelo.casilla.Terreno;
-import edu.fiuba.algo3.modelo.casilla.Transitibilidad.TransitabilidadPeligrosa;
+package edu.fiuba.algo3.modelo.casilla.terrenos;
+import edu.fiuba.algo3.modelo.casilla.transitabilidad.TransitabilidadPeligrosa;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
 public class Agua extends Terreno {

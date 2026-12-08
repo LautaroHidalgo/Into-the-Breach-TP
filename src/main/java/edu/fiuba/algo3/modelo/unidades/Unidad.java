@@ -2,7 +2,7 @@ package edu.fiuba.algo3.modelo.unidades;
 
 import java.util.List;
 import edu.fiuba.algo3.modelo.casilla.Casilla;
-import edu.fiuba.algo3.modelo.casilla.Terreno.Terreno;
+import edu.fiuba.algo3.modelo.casilla.terrenos.Terreno;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.Tablero;
 import edu.fiuba.algo3.modelo.tablero.comandos.*;

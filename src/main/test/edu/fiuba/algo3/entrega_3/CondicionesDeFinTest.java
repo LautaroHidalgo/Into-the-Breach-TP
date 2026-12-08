@@ -2,8 +2,8 @@ package edu.fiuba.algo3.entrega_3;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.casilla.RedElectrica;
-import edu.fiuba.algo3.modelo.casilla.Terreno.Suelo;
-import edu.fiuba.algo3.modelo.casilla.Terreno.Edificio.Edificio;
+import edu.fiuba.algo3.modelo.casilla.terrenos.Suelo;
+import edu.fiuba.algo3.modelo.casilla.terrenos.edificio.Edificio;
 import edu.fiuba.algo3.modelo.partida.Partida;
 import edu.fiuba.algo3.modelo.partida.ResultadoPartida;
 import edu.fiuba.algo3.modelo.tablero.Posicion;

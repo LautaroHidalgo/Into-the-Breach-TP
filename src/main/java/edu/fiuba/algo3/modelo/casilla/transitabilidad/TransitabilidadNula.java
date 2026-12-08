@@ -1,20 +1,20 @@
-package edu.fiuba.algo3.modelo.casilla.Transitibilidad;
+package edu.fiuba.algo3.modelo.casilla.transitabilidad;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
-public class TransitabilidadPeligrosa implements Transitabilidad {
+public class TransitabilidadNula implements Transitabilidad {
 
     public boolean esTransitablePorUnidadTerrestre() {
-        return true;
+        return false;
     }
 
     public boolean esTransitablePorUnidadVoladora() {
-        return true;
+        return false;
     }
 
     public boolean permiteFinalizarMovimientoMech() {
-        return true;
+        return false;
     }
 
     public boolean permiteFinalizarMovimientoVekTerrestre() {
@@ -22,15 +22,13 @@ public class TransitabilidadPeligrosa implements Transitabilidad {
     }
 
     public boolean permiteFinalizarMovimientoVolador() {
-        return true;
-    }
-
-    public boolean bloqueaDisparos() {
         return false;
     }
 
+    public boolean bloqueaDisparos() {
+        return true;
+    }
+
     public void recibirUnidadEmpujada(Unidad empujada, Casilla origen, Casilla destino) {
-        origen.liberar();
-        destino.recibirUnidadQueLlega(empujada);
     }
 }

@@ -3,10 +3,10 @@ package edu.fiuba.algo3.entrega_1;
 import org.junit.jupiter.api.Test;
 
 import edu.fiuba.algo3.modelo.casilla.*;
-import edu.fiuba.algo3.modelo.casilla.Terreno.Agua;
-import edu.fiuba.algo3.modelo.casilla.Terreno.Montania;
-import edu.fiuba.algo3.modelo.casilla.Terreno.Suelo;
-import edu.fiuba.algo3.modelo.casilla.Terreno.Edificio.Edificio;
+import edu.fiuba.algo3.modelo.casilla.terrenos.Agua;
+import edu.fiuba.algo3.modelo.casilla.terrenos.Montania;
+import edu.fiuba.algo3.modelo.casilla.terrenos.Suelo;
+import edu.fiuba.algo3.modelo.casilla.terrenos.edificio.Edificio;
 import edu.fiuba.algo3.modelo.tablero.*;
 import edu.fiuba.algo3.modelo.tablero.excepciones.TableroInvalidoException;
 

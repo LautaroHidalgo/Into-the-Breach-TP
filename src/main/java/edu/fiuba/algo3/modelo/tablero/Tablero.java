@@ -13,7 +13,7 @@ import edu.fiuba.algo3.modelo.tablero.excepciones.*;
 import edu.fiuba.algo3.modelo.unidades.*;
 import edu.fiuba.algo3.modelo.unidades.vek.Vek;
 import edu.fiuba.algo3.modelo.casilla.*;
-import edu.fiuba.algo3.modelo.casilla.Terreno.FueraDelTablero;
+import edu.fiuba.algo3.modelo.casilla.terrenos.FueraDelTablero;
 import edu.fiuba.algo3.modelo.tablero.comandos.Comando;
 
 public class Tablero {

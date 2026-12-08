@@ -1,6 +1,6 @@
 package edu.fiuba.algo3.modelo.unidades.desplazamiento;
 
-import edu.fiuba.algo3.modelo.casilla.Terreno.Terreno;
+import edu.fiuba.algo3.modelo.casilla.terrenos.Terreno;
 
 public class TerrestreVek extends Terrestre {
 

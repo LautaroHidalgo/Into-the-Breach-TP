@@ -10,8 +10,8 @@ import java.util.Map;
 import java.util.function.Function;
 
 import edu.fiuba.algo3.modelo.casilla.*;
-import edu.fiuba.algo3.modelo.casilla.Terreno.*;
-import edu.fiuba.algo3.modelo.casilla.Terreno.Edificio.*;
+import edu.fiuba.algo3.modelo.casilla.terrenos.*;
+import edu.fiuba.algo3.modelo.casilla.terrenos.edificio.*;
 import edu.fiuba.algo3.modelo.tablero.excepciones.TableroInvalidoException;
 
 public class LectorTableroCSV {
