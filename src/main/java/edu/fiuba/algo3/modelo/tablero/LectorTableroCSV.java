@@ -7,6 +7,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import edu.fiuba.algo3.modelo.casilla.*;
+import edu.fiuba.algo3.modelo.casilla.Terreno.Acido;
+import edu.fiuba.algo3.modelo.casilla.Terreno.Agua;
+import edu.fiuba.algo3.modelo.casilla.Terreno.Montania;
+import edu.fiuba.algo3.modelo.casilla.Terreno.Suelo;
+import edu.fiuba.algo3.modelo.casilla.Terreno.Edificio.Edificio;
 
 
 public class LectorTableroCSV {

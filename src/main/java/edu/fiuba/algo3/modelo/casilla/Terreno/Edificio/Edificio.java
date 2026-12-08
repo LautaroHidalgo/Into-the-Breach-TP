@@ -1,5 +1,9 @@
-package edu.fiuba.algo3.modelo.casilla;
+package edu.fiuba.algo3.modelo.casilla.Terreno.Edificio;
 
+import edu.fiuba.algo3.modelo.casilla.Casilla;
+import edu.fiuba.algo3.modelo.casilla.RedElectrica;
+import edu.fiuba.algo3.modelo.casilla.Terreno.Terreno;
+import edu.fiuba.algo3.modelo.casilla.Transitibilidad.*;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
 /**
@@ -11,23 +15,15 @@ public class Edificio extends Terreno{
     private EstadoEdificio estado;
 
     public Edificio(RedElectrica redElectrica) {
+        super(new TransitabilidadObstaculo());
         this.redElectrica = redElectrica;
         this.estado = new EdificioIntacto();
     }
 
     @Override
-    public boolean esTransitable() {
-        return this.estado.esTransitable();
-    }
-
-    @Override
-    public boolean bloqueaDisparos() {
-        return this.estado.bloqueaDisparos();
-    }
-
-    @Override
     public void recibirAtaque(int danio) {
         this.estado = this.estado.recibirAtaque(danio, this.redElectrica);
+        this.transitabilidad = new TransitabilidadLibre();
     }
 
     @Override
@@ -37,6 +33,6 @@ public class Edificio extends Terreno{
 
     @Override
     public boolean esEdificioIntacto() {
-        return !esTransitable();
+        return estado.estaIntacto();
     }
 }

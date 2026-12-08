@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.File;
 import edu.fiuba.algo3.modelo.casilla.*;
+import edu.fiuba.algo3.modelo.casilla.Terreno.Edificio.Edificio;
 import edu.fiuba.algo3.modelo.tablero.*;
 import edu.fiuba.algo3.modelo.unidades.vek.*;
 

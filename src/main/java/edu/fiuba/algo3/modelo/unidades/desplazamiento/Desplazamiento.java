@@ -1,5 +1,5 @@
 package edu.fiuba.algo3.modelo.unidades.desplazamiento;
-
+import edu.fiuba.algo3.modelo.casilla.Terreno.Terreno;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
 public interface Desplazamiento {
@@ -9,4 +9,8 @@ public interface Desplazamiento {
     void terminarEnAgua(Unidad unidad);
 
     boolean puedeAtacarDesdeElAgua();
+
+    boolean puedeTransitar(Terreno terreno);
+
+    boolean puedePosicionarse(Terreno terreno);
 }

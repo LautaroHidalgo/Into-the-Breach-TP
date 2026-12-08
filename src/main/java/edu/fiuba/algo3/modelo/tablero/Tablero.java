@@ -11,6 +11,7 @@ import java.util.Queue;
 import edu.fiuba.algo3.modelo.unidades.*;
 import edu.fiuba.algo3.modelo.unidades.vek.Vek;
 import edu.fiuba.algo3.modelo.casilla.*;
+import edu.fiuba.algo3.modelo.casilla.Terreno.FueraDelTablero;
 import edu.fiuba.algo3.modelo.tablero.comandos.Comando;
 import edu.fiuba.algo3.modelo.tablero.excepciones.AccionNoPermitidaException;
 import edu.fiuba.algo3.modelo.tablero.excepciones.MovimientoNoPermitidoException;
@@ -118,32 +119,45 @@ public class Tablero {
     }
 
     public List<Posicion> movimientosValidosDesde(Posicion origen) {
+        
         Casilla casillaOrigen = casillaEn(origen);
+        
         if (!casillaOrigen.ocupada()) {
             throw new IllegalArgumentException("No hay unidad en el origen");
         }
+        
         List<Posicion> movimientosValidos = new ArrayList<>();
         Queue<Posicion> pendientes = new ArrayDeque<>();
         Map<Posicion, Integer> distancias = new HashMap<>();
+        
         pendientes.add(origen);
         distancias.put(origen, 0);
+
         while (!pendientes.isEmpty()) {
             Posicion actual = pendientes.remove();
             int distancia = distancias.get(actual);
+        
             if (!casillaOrigen.suUnidadPuedeRecorrer(distancia + 1)) {
                 continue;
             }
+            
             for (Direccion direccion : Direccion.values()) {
-                Posicion siguiente = actual.obtenerAdyacente(direccion);
-                if (distancias.containsKey(siguiente)
-                        || !casillaOrigen.suUnidadPuedeEntrarEn(casillaEn(siguiente))) {
+                Posicion siguientePosicion = actual.obtenerAdyacente(direccion);
+                Casilla siguienteCasilla = casillaEn(siguientePosicion);
+
+                if (distancias.containsKey(siguientePosicion) 
+                    || !casillaOrigen.suUnidadPuedeEntrarEn(siguienteCasilla)) {
                     continue;
                 }
-                distancias.put(siguiente, distancia + 1);
-                pendientes.add(siguiente);
-                movimientosValidos.add(siguiente);
+
+                distancias.put(siguientePosicion, distancia + 1);
+                pendientes.add(siguientePosicion);
+                if (casillaOrigen.suUnidadPuedePosicionarseEn(siguienteCasilla)){
+                    movimientosValidos.add(siguientePosicion);
+                }
             }
         }
+
         return movimientosValidos;
     }
 

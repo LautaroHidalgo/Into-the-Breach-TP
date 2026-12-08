@@ -1,19 +1,18 @@
-package edu.fiuba.algo3.modelo.casilla;
+package edu.fiuba.algo3.modelo.casilla.Terreno.Edificio;
 
+import edu.fiuba.algo3.modelo.casilla.Casilla;
+import edu.fiuba.algo3.modelo.casilla.RedElectrica;
+import edu.fiuba.algo3.modelo.casilla.Transitibilidad.*;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
 class EdificioIntacto implements EstadoEdificio {
 
     private static final int DANIO_A_LA_RED = 1;
+    private final Transitabilidad transitabilidad = new TransitabilidadObstaculo();
 
-    @Override
-    public boolean esTransitable() {
-        return false;
-    }
 
-    @Override
-    public boolean bloqueaDisparos() {
-        return true;
+    public Transitabilidad transitabilidad() {
+        return transitabilidad;
     }
 
     @Override
@@ -28,5 +27,8 @@ class EdificioIntacto implements EstadoEdificio {
         edificio.recibirAtaque(Unidad.DANIO_COLISION);
     }
 
-    
+    @Override
+    public boolean estaIntacto() {
+        return true;
+    }
 }

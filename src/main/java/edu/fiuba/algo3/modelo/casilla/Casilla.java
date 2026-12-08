@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.modelo.casilla;
 
+import edu.fiuba.algo3.modelo.casilla.Terreno.Terreno;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.comandos.*;
 import edu.fiuba.algo3.modelo.unidades.SinUnidad;
@@ -32,9 +33,22 @@ public class Casilla {
         unidadRecibida.ubicarseEn(this.posicion);
     }
 
-    //ubica la unidad SIN aplicar el efecto del terreno
+    //Determina si la casilla puede recibir un tipo de unidad.
     public boolean puedeRecibirUnidad(Unidad unidadRecibida){
-        return esTransitable() && !ocupada();
+        return esTransitable(unidadRecibida) && !ocupada();
+    }
+
+    public boolean esTransitable(Unidad unidadRecibida) {
+        return unidadRecibida.puedeTransitar(terreno);
+        //return terreno.esTransitable(unidadRecibida);
+    }
+
+    public boolean suUnidadPuedePosicionarseEn(Casilla siguienteCasilla) {
+        return siguienteCasilla.suUnidadPuedePosicionarseEn(unidad);
+    }
+
+    public boolean suUnidadPuedePosicionarseEn(Unidad unidadRecibida) {
+        return unidadRecibida.puedePosicionarse(terreno);
     }
 
     // la unidad termina acá por movimiento o empuje así que se aplica el efecto del terreno
@@ -58,16 +72,12 @@ public class Casilla {
         return unidad.ocupaCasilla();
     }
 
-    public boolean suUnidadPuedeRecorrer(int casillas) {
-        return unidad.puedeRecorrer(casillas);
+    public boolean suUnidadPuedeRecorrer(int movimientos) {
+        return unidad.puedeRecorrer(movimientos);
     }
 
     public boolean suUnidadPuedeEntrarEn(Casilla destino) {
         return destino.puedeRecibirUnidad(unidad);
-    }
-
-    public boolean esTransitable() {
-        return terreno.esTransitable();
     }
 
     public void liberar() {

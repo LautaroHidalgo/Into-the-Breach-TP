@@ -1,6 +1,7 @@
 package edu.fiuba.algo3.modelo.unidades;
 
 import edu.fiuba.algo3.modelo.casilla.Casilla;
+import edu.fiuba.algo3.modelo.casilla.Terreno.Terreno;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.modelo.tablero.comandos.*;
 import edu.fiuba.algo3.modelo.unidades.desplazamiento.Desplazamiento;
@@ -13,15 +14,15 @@ public abstract class Unidad {
     private static final int DANIO_EMERGENCIA = 1;
 
     private int vida;
-    private final int movimiento;
+    private final int movimientos;
     private EstadoSalud estadoSalud = new Sano();
     private EstadoTurno estadoTurno = new Disponible();
     private final Desplazamiento desplazamiento;
     protected Posicion posicion;
 
-    protected Unidad(int vida, int movimiento, Desplazamiento desplazamiento) {
+    protected Unidad(int vida, int movimientos, Desplazamiento desplazamiento) {
         this.vida = vida;
-        this.movimiento = movimiento;
+        this.movimientos = movimientos;
         this.desplazamiento = desplazamiento;
     }
 
@@ -109,8 +110,8 @@ public abstract class Unidad {
         return vida;
     }
 
-    public boolean puedeRecorrer(int casillas) {
-        return casillas <= movimiento;
+    public boolean puedeRecorrer(int movimientos) {
+        return movimientos <= this.movimientos;
     }
 
     public void ubicarseEn(Posicion posicion) {
@@ -128,4 +129,12 @@ public abstract class Unidad {
     public boolean esMech() {
         return false;
     }
+
+    public boolean puedeTransitar(Terreno terreno){
+        return this.desplazamiento.puedeTransitar(terreno);
+    };
+
+    public boolean puedePosicionarse(Terreno terreno){
+        return this.desplazamiento.puedePosicionarse(terreno);
+    };
 }

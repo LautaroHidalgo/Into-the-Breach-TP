@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.modelo.unidades.desplazamiento;
 
+import edu.fiuba.algo3.modelo.casilla.Terreno.Terreno;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
 public class Terrestre implements Desplazamiento {
@@ -17,5 +18,13 @@ public class Terrestre implements Desplazamiento {
     @Override
     public boolean puedeAtacarDesdeElAgua() {
         return false;
+    }
+
+    public boolean puedeTransitar(Terreno terreno){
+        return terreno.esTransitablePorUnidadTerrestre();
+    }
+
+    public boolean puedePosicionarse(Terreno terreno){
+        return terreno.permiteFinalizarMovimientoTerrestre();
     }
 }

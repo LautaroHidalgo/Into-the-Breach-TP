@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.modelo.unidades.desplazamiento;
 
+import edu.fiuba.algo3.modelo.casilla.Terreno.Terreno;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
 public class Volador implements Desplazamiento {
@@ -17,5 +18,15 @@ public class Volador implements Desplazamiento {
     @Override
     public boolean puedeAtacarDesdeElAgua() {
         return true;
+    }
+
+    @Override
+    public boolean puedeTransitar(Terreno terreno) {
+        return terreno.esTransitablePorUnidadVoladora();
+    }
+
+    @Override
+    public boolean puedePosicionarse(Terreno terreno) {
+        return terreno.permiteFinalizarMovimientoVolador();
     }
 }
