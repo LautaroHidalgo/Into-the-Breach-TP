@@ -20,12 +20,12 @@ public class Terreno {
     }
 
     public boolean bloqueaDisparos() {
-        return true;
+        return transitabilidad.bloqueaDisparos();
     }
 
 
     public void recibirUnidadEmpujada(Unidad empujada, Casilla origen, Casilla destino) {
-        empujada.recibirDanioPorColision();
+        transitabilidad.recibirUnidadEmpujada(empujada, origen, destino);
     }
 
     public void aplicarEfecto(Unidad unidad) {

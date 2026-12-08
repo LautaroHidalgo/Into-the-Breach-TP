@@ -44,11 +44,11 @@ public class Casilla {
     }
 
     public boolean suUnidadPuedePosicionarseEn(Casilla siguienteCasilla) {
-        return !ocupada()  && siguienteCasilla.suUnidadPuedePosicionarseEn(unidad);
+        return siguienteCasilla.suUnidadPuedePosicionarseEn(unidad);
     }
 
     public boolean suUnidadPuedePosicionarseEn(Unidad unidadRecibida) {
-        return unidadRecibida.puedePosicionarse(terreno);
+        return !ocupada() && unidadRecibida.puedePosicionarse(terreno);
     }
 
     // la unidad termina acá por movimiento o empuje así que se aplica el efecto del terreno
