@@ -1,30 +1,36 @@
 package edu.fiuba.algo3.vistas;
 
-import edu.fiuba.algo3.SystemInfo;
+import edu.fiuba.algo3.modelo.partida.Partida;
+import edu.fiuba.algo3.repositorios.CargadorPartidaJSON;
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
-/**
- * JavaFX App
- */
 public class App extends Application {
+
+    private Stage stage;
+    private PantallaInicioVista pantallaInicio;
 
     @Override
     public void start(Stage stage) {
-        var javaVersion = SystemInfo.javaVersion();
-        var javafxVersion = SystemInfo.javafxVersion();
+        this.stage = stage;
+        this.pantallaInicio = new PantallaInicioVista(this);
 
-        var label = new Label("Hello, JavaFX " + javafxVersion + ", running on Java " + javaVersion + ".");
-        var scene = new Scene(new StackPane(label), 640, 480);
-        stage.setScene(scene);
+        stage.setTitle("Into the Breach");
+        stage.setScene(new Scene(pantallaInicio, 800, 760));
         stage.show();
+    }
+
+    public void iniciarMision() {
+        Partida partida = new CargadorPartidaJSON().cargar("src/main/mapas/misionInicial.json");
+        stage.getScene().setRoot(new PantallaPartidaVista(partida));
+    }
+
+    public void mostrarErrorEnInicio(String texto) {
+        pantallaInicio.mostrarMensaje(texto);
     }
 
     public static void main(String[] args) {
         launch();
     }
-
 }
