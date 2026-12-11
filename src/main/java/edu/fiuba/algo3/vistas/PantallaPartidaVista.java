@@ -21,8 +21,6 @@ import javafx.scene.layout.VBox;
 
 public class PantallaPartidaVista extends BorderPane {
 
-    private static final String RUTA_MISION = "src/main/mapas/misionInicial.json";
-
     private Partida partida;
     private final TableroVista tablero;
     private final BarraEstadoVista barra;
@@ -47,11 +45,11 @@ public class PantallaPartidaVista extends BorderPane {
         this.barra = new BarraEstadoVista();
         this.panelAcciones = new PanelAccionesVista(this);
 
-        setStyle("-fx-background-color: #171323;");
+        setStyle("-fx-background-color: #0b1120;");
 
         botonTerminarTurno = new Button("⏭  TERMINAR TURNO");
         botonTerminarTurno.setStyle(
-                "-fx-background-color: #7965B5;"
+                "-fx-background-color: #2563eb;"
                         + "-fx-text-fill: white;"
                         + "-fx-font-size: 15px;"
                         + "-fx-font-weight: bold;"
@@ -63,7 +61,7 @@ public class PantallaPartidaVista extends BorderPane {
 
         Button botonReiniciar = new Button("↻  NUEVA MISIÓN");
         botonReiniciar.setStyle(
-                "-fx-background-color: #383047;"
+                "-fx-background-color: #334155;"
                         + "-fx-text-fill: #f8fafc;"
                         + "-fx-font-size: 13.5px;"
                         + "-fx-font-weight: bold;"
@@ -94,11 +92,8 @@ public class PantallaPartidaVista extends BorderPane {
         HBox abajo = new HBox(12, botonTerminarTurno, botonReiniciar, botonSalir);
         abajo.setAlignment(Pos.CENTER);
         abajo.setPadding(new Insets(8));
-        abajo.setStyle(
-                "-fx-background-color: #211B2D;"
-                        + "-fx-border-color: #453858;"
-                        + "-fx-border-width: 1 0 0 0;"
-        );
+        abajo.setStyle("-fx-background-color: #111827; -fx-border-color: #1e293b; -fx-border-width: 1 0 0 0;");
+
         setTop(barra);
         setCenter(centroConOverlay);
         setRight(panelAcciones);
@@ -144,16 +139,17 @@ public class PantallaPartidaVista extends BorderPane {
             return;
         }
 
+        if (mechSeleccionado != null && apuntandoArma && objetivosDisponibles.contains(posicion)) {
+            ejecutarAtaque(posicion);
+            return;
+        }
+
         if (hayMechEn(posicion) && !posicion.equals(mechSeleccionado)) {
             seleccionarMech(posicion);
             return;
         }
 
         if (mechSeleccionado != null) {
-            if (apuntandoArma && objetivosDisponibles.contains(posicion)) {
-                ejecutarAtaque(posicion);
-                return;
-            }
             if (!apuntandoArma && movimientosDisponibles.contains(posicion)) {
                 ejecutarMovimiento(posicion);
                 return;
@@ -252,7 +248,7 @@ public class PantallaPartidaVista extends BorderPane {
     }
 
     public void reiniciarMision() {
-        this.partida = new CargadorPartidaJSON().cargar(RUTA_MISION);
+        this.partida = new CargadorPartidaJSON().cargarMisionPredefinida();
         this.partida.avanzarFase();
         this.mechsMovidosSinAtacar.clear();
         this.ultimoMechMovido = null;
