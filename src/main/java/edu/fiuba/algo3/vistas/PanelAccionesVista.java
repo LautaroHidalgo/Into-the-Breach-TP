@@ -9,9 +9,11 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 
 public class PanelAccionesVista extends VBox {
 
@@ -27,33 +29,34 @@ public class PanelAccionesVista extends VBox {
     private final Button botonDeshacer = new Button("🔒  DESHACER");
 
     public PanelAccionesVista(PantallaPartidaVista pantalla) {
-        super(10);
+        super(8);
         setPadding(new Insets(12));
-        setMinWidth(285);
-        setMaxWidth(285);
+        setMinWidth(330);
+        setMaxWidth(330);
         setStyle(
                 "-fx-background-color: #171326;" +
                         "-fx-border-color: #49365F;" +
                         "-fx-border-width: 1.5;" +
-                        "-fx-background-radius: 8;" +
-                        "-fx-border-radius: 8;"
+                        "-fx-background-radius: 10;" +
+                        "-fx-border-radius: 10;"
         );
+        setEffect(new DropShadow(14, Color.rgb(0, 0, 0, 0.45)));
 
-        nombre.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #f8fafc;");
+        nombre.setStyle("-fx-font-size: 18.5px; -fx-font-weight: bold; -fx-text-fill: #f8fafc;");
         nombre.setWrapText(true);
-        corazonesVida.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #4ade80;");
+        corazonesVida.setStyle("-fx-font-size: 15.5px; -fx-font-weight: bold; -fx-text-fill: #4ade80;");
         badgeSalud.setWrapText(true);
 
         VBox columnaTitulo = new VBox(4, nombre, corazonesVida, badgeSalud);
         columnaTitulo.setAlignment(Pos.CENTER_LEFT);
 
-        HBox cabecera = new HBox(10, contenedorPreview, columnaTitulo);
+        HBox cabecera = new HBox(12, contenedorPreview, columnaTitulo);
         cabecera.setAlignment(Pos.CENTER_LEFT);
 
         chipStats.setStyle(
                 "-fx-background-color: #100D1C;" +
-                        "-fx-text-fill: #e2e8f0;" +
-                        "-fx-font-size: 13px;" +
+                        "-fx-text-fill: #eee7f5;" +
+                        "-fx-font-size: 14.5px;" +
                         "-fx-font-weight: bold;" +
                         "-fx-padding: 8 10 8 10;" +
                         "-fx-background-radius: 6;" +
@@ -68,7 +71,7 @@ public class PanelAccionesVista extends VBox {
         bannerAlerta.setVisible(false);
         bannerAlerta.setManaged(false);
 
-        VBox tarjetaInspector = new VBox(8, cabecera, chipStats, bannerAlerta);
+        VBox tarjetaInspector = new VBox(7, cabecera, chipStats, bannerAlerta);
         tarjetaInspector.setPadding(new Insets(10));
         tarjetaInspector.setStyle(
                 "-fx-background-color: #21182F;" +
@@ -86,13 +89,13 @@ public class PanelAccionesVista extends VBox {
         configurarBoton(botonDeshacer, "#49365F");
         botonDeshacer.setOnAction(new DeshacerMovimientoHandler(pantalla));
 
-        VBox cajaBotones = new VBox(8, botonMover, botonAtacar, botonDeshacer);
+        VBox cajaBotones = new VBox(7, botonMover, botonAtacar, botonDeshacer);
 
         Label tituloGuia = new Label("REFERENCIAS");
-        tituloGuia.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #B99AE8;");
+        tituloGuia.setStyle("-fx-font-size: 13.5px; -fx-font-weight: bold; -fx-text-fill: #B99AE8;");
 
         VBox tarjetaSimbolos = new VBox(
-                6,
+                5,
                 filaSimbolo("#7546B8", "MECH", "Tus 3 robots"),
                 filaSimbolo("#e11d48", "VEK", "Enemigos"),
                 filaSimbolo("#dc2626", "!1°", "Ataque Vek (orden)"),
@@ -100,7 +103,7 @@ public class PanelAccionesVista extends VBox {
                 filaSimbolo("#7136A5", "☣", "Contaminado (daño x2)"),
                 filaSimbolo("#49365F", "🏢 1♥", "Si cae: -1 ⚡ Red")
         );
-        tarjetaSimbolos.setPadding(new Insets(10));
+        tarjetaSimbolos.setPadding(new Insets(9, 10, 9, 10));
         tarjetaSimbolos.setStyle(
                 "-fx-background-color: #21182F;" +
                         "-fx-background-radius: 8;" +
@@ -122,9 +125,9 @@ public class PanelAccionesVista extends VBox {
         boton.setStyle(
                 "-fx-background-color: " + colorHex + ";" +
                         "-fx-text-fill: white;" +
-                        "-fx-font-size: 14px;" +
+                        "-fx-font-size: 15px;" +
                         "-fx-font-weight: bold;" +
-                        "-fx-padding: 8 12 8 12;" +
+                        "-fx-padding: 7 12 7 12;" +
                         "-fx-background-radius: 6;" +
                         "-fx-cursor: hand;"
         );
@@ -132,19 +135,19 @@ public class PanelAccionesVista extends VBox {
 
     private HBox filaSimbolo(String colorBadge, String badgeTexto, String explicacion) {
         Label badge = new Label(badgeTexto);
-        badge.setMinWidth(60);
+        badge.setMinWidth(68);
         badge.setAlignment(Pos.CENTER);
         badge.setStyle(
                 "-fx-background-color: " + colorBadge + ";" +
                         "-fx-text-fill: white;" +
-                        "-fx-font-size: 12px;" +
+                        "-fx-font-size: 13px;" +
                         "-fx-font-weight: bold;" +
                         "-fx-padding: 2 6 2 6;" +
                         "-fx-background-radius: 4;"
         );
         Label desc = new Label(explicacion);
-        desc.setStyle("-fx-text-fill: #e2e8f0; -fx-font-size: 12.5px;");
-        HBox fila = new HBox(8, badge, desc);
+        desc.setStyle("-fx-text-fill: #eee7f5; -fx-font-size: 14px;");
+        HBox fila = new HBox(10, badge, desc);
         fila.setAlignment(Pos.CENTER_LEFT);
         return fila;
     }
@@ -175,7 +178,7 @@ public class PanelAccionesVista extends VBox {
             nombre.setText(nombreCortoGamer(tipo));
             corazonesVida.setText("♥ ".repeat(Math.max(0, hp)) + "(" + hp + " HP)");
             corazonesVida.setStyle(
-                    "-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: " +
+                    "-fx-font-size: 15.5px; -fx-font-weight: bold; -fx-text-fill: " +
                             (esMech ? "#4ade80;" : "#fb7185;")
             );
 
@@ -183,10 +186,10 @@ public class PanelAccionesVista extends VBox {
             badgeSalud.setManaged(true);
             if (contam) {
                 badgeSalud.setText("☣ CONTAMINADO (daño x2)");
-                badgeSalud.setStyle("-fx-background-color: #7136A5; -fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 2 6 2 6; -fx-background-radius: 4;");
+                badgeSalud.setStyle("-fx-background-color: #7136A5; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 2 7 2 7; -fx-background-radius: 4;");
             } else {
                 badgeSalud.setText("✔ SANO");
-                badgeSalud.setStyle("-fx-background-color: #065f46; -fx-text-fill: #a7f3d0; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 2 6 2 6; -fx-background-radius: 4;");
+                badgeSalud.setStyle("-fx-background-color: #065f46; -fx-text-fill: #a7f3d0; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 2 7 2 7; -fx-background-radius: 4;");
             }
 
             chipStats.setText(statsArmaGamer(tipo));
@@ -204,7 +207,7 @@ public class PanelAccionesVista extends VBox {
             String terreno = partida.terrenoEn(pos);
             nombre.setText(tituloTerrenoGamer(terreno));
             corazonesVida.setText(terreno.equals("Edificio") ? "♥ 1 HP" : "TERRENO");
-            corazonesVida.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #B99AE8;");
+            corazonesVida.setStyle("-fx-font-size: 14.5px; -fx-font-weight: bold; -fx-text-fill: #B99AE8;");
             badgeSalud.setVisible(false);
             badgeSalud.setManaged(false);
             chipStats.setText(statsTerrenoGamer(terreno));
@@ -259,7 +262,7 @@ public class PanelAccionesVista extends VBox {
         bannerAlerta.setStyle(
                 "-fx-background-color: " + color + ";" +
                         "-fx-text-fill: white;" +
-                        "-fx-font-size: 12px;" +
+                        "-fx-font-size: 13px;" +
                         "-fx-font-weight: bold;" +
                         "-fx-padding: 6 8 6 8;" +
                         "-fx-background-radius: 5;"
@@ -272,7 +275,7 @@ public class PanelAccionesVista extends VBox {
         contenedorPreview.getChildren().setAll(FabricaIconosVista.iconoVistaPrevia(partida, null));
         nombre.setText("SIN SELECCIÓN");
         corazonesVida.setText("—");
-        corazonesVida.setStyle("-fx-font-size: 13px; -fx-text-fill: #B99AE8;");
+        corazonesVida.setStyle("-fx-font-size: 14.5px; -fx-text-fill: #B99AE8;");
         badgeSalud.setVisible(false);
         badgeSalud.setManaged(false);
         bannerAlerta.setVisible(false);

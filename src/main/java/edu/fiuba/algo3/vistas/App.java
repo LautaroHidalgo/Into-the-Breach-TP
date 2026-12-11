@@ -8,9 +8,8 @@ import javafx.stage.Stage;
 
 public class App extends Application {
 
-    private static final int ANCHO_VENTANA = 1020;
-    private static final int ALTO_VENTANA = 740;
-    private static final String RUTA_MISION = "src/main/mapas/misionInicial.json";
+    private static final int ANCHO_VENTANA = 1120;
+    private static final int ALTO_VENTANA = 780;
 
     private Stage stage;
     private PantallaInicioVista pantallaInicio;
@@ -22,15 +21,15 @@ public class App extends Application {
 
         Scene scene = new Scene(pantallaInicio, ANCHO_VENTANA, ALTO_VENTANA);
         stage.setTitle("Into the Breach - TP2 Algo3");
-        stage.setMinWidth(990);
-        stage.setMinHeight(720);
+        stage.setMinWidth(1080);
+        stage.setMinHeight(750);
         stage.setScene(scene);
         stage.centerOnScreen();
         stage.show();
     }
 
     public void iniciarMision() {
-        Partida partida = new CargadorPartidaJSON().cargar(RUTA_MISION);
+        Partida partida = new CargadorPartidaJSON().cargarMisionPredefinida();
         stage.getScene().setRoot(new PantallaPartidaVista(partida));
     }
 
