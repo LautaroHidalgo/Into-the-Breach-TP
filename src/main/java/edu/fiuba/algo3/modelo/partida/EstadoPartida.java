@@ -24,4 +24,8 @@ abstract class EstadoPartida {
     boolean deshacerDisponible(Partida partida) {
         return false;
     }
+
+    boolean puedeDeshacerMovimientoEn(Partida partida, Posicion posicion) {
+        return false;
+    }
 }

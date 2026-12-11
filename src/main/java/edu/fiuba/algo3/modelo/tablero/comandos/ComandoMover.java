@@ -39,4 +39,9 @@ public class ComandoMover implements Comando {
     public boolean correspondeA(Casilla casilla) {
         return casilla.contiene(unidad);
     }
+
+    @Override
+    public boolean puedeDeshacerse() {
+        return !origen.ocupada() && unidad.puedeDeshacerEnTurno();
+    }
 }

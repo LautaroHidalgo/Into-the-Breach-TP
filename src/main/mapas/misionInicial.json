@@ -1,5 +1,5 @@
 {
-  "mapa": "src/main/mapas/mapaMisionInicial.csv",
+  "mapa": "/mapas/mapaMisionInicial.csv",
   "mechs": [
     { "tipo": "MechCombate", "fila": 5, "columna": 3 },
     { "tipo": "MechCanon", "fila": 5, "columna": 4 },

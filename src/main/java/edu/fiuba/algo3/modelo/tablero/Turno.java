@@ -70,6 +70,10 @@ public class Turno {
         return estadoDeshacer.permiteDeshacerEnElTurno();
     }
 
+    public boolean puedeDeshacerMovimientoEn(Posicion posicionActual) {
+        return deshacerDisponible() && buscarMovimientoEn(posicionActual).puedeDeshacerse();
+    }
+
     public List<Posicion> posicionesAtaquesAnunciados() {
         List<Posicion> posiciones = new ArrayList<>();
         for (Vek vek : ataquesAnunciados) {

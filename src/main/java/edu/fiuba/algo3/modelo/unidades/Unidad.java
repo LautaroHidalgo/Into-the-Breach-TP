@@ -160,6 +160,10 @@ public abstract class Unidad {
         return estadoTurno.puedeAtacar();
     }
 
+    public boolean puedeDeshacerEnTurno() {
+        return estadoTurno.puedeDeshacer();
+    }
+
     public boolean alcanzaObjetivo(Tablero tablero, Posicion origen, Posicion objetivo) {
         return false;
     }

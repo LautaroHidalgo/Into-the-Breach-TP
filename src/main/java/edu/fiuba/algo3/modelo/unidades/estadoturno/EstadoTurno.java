@@ -20,4 +20,8 @@ public abstract class EstadoTurno {
     public boolean puedeAtacar() {
         return true;
     }
+
+    public boolean puedeDeshacer() {
+        return false;
+    }
 }

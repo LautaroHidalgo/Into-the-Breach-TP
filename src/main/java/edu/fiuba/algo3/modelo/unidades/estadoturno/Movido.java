@@ -10,6 +10,11 @@ public class Movido extends EstadoTurno {
     public EstadoTurno deshacerMovimiento() {
         return new Disponible();
     }
+
+    @Override
+    public boolean puedeDeshacer() {
+        return true;
+    }
 }
 
 // Se agrega una excepción que se lanza al intentar volver a moverse.

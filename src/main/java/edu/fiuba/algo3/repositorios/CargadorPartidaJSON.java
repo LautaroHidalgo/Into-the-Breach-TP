@@ -18,6 +18,10 @@ import org.json.simple.parser.ParseException;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -29,12 +33,15 @@ public class CargadorPartidaJSON {
     private final GeneradorVeks generadorVeks = new GeneradorVeks();
 
     public Partida cargar(String rutaMision) {
-        try (FileReader archivo = new FileReader(rutaMision)) {
+        try (Reader archivo = abrirLector(rutaMision)) {
             JSONObject raiz = (JSONObject) new JSONParser().parse(archivo);
 
             String rutaMapa = (String) raiz.get("mapa");
             RedElectrica redElectrica = new RedElectrica();
-            Tablero tablero = new Tablero(new File(rutaMapa), redElectrica);
+            Tablero tablero;
+            try (Reader lectorMapa = abrirLector(rutaMapa)) {
+                tablero = new Tablero(lectorMapa, redElectrica);
+            }
 
             cargarMechs((JSONArray) raiz.get("mechs"), tablero);
             List<Vek> veksIniciales = cargarVeksIniciales((JSONArray) raiz.get("veksIniciales"), tablero);
@@ -87,9 +94,25 @@ public class CargadorPartidaJSON {
         return new Posicion(fila, columna);
     }
 
-    private static final String RUTA_MISION_PREDEFINIDA = "src/main/mapas/misionInicial.json";
+    private static final String RUTA_MISION_PREDEFINIDA = "/mapas/misionInicial.json";
 
     public Partida cargarMisionPredefinida() {
         return cargar(RUTA_MISION_PREDEFINIDA);
+    }
+
+    private Reader abrirLector(String ruta) throws IOException {
+        File archivo = new File(ruta);
+        if (archivo.exists()) {
+            return new FileReader(archivo);
+        }
+        InputStream recurso = getClass().getResourceAsStream(ruta);
+        if (recurso != null) {
+            return new InputStreamReader(recurso, StandardCharsets.UTF_8);
+        }
+        File archivoEnSrc = new File("src/main" + ruta);
+        if (archivoEnSrc.exists()) {
+            return new FileReader(archivoEnSrc);
+        }
+        throw new TableroInvalidoException("No se encontró el archivo: " + ruta);
     }
 }

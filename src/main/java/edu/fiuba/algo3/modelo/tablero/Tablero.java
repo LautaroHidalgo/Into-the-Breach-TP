@@ -1,6 +1,7 @@
 package edu.fiuba.algo3.modelo.tablero;
 
 import java.io.File;
+import java.io.Reader;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -22,16 +23,21 @@ public class Tablero {
     private static final int TAMANIO = 8;
 
     public Tablero(File mapa, RedElectrica redElectrica) {
-        LectorTableroCSV lector = new LectorTableroCSV();
-        List<Casilla> listaCasillas = lector.transformarArchivo(mapa, redElectrica);
+        this(new LectorTableroCSV().transformarArchivo(mapa, redElectrica));
+    }
 
+    public Tablero(Reader mapa, RedElectrica redElectrica) {
+        this(new LectorTableroCSV().transformar(mapa, redElectrica));
+    }
+
+    private Tablero(List<Casilla> listaCasillas) {
         if (listaCasillas.size() != CASILLAS_MAXIMAS) {
             throw new TableroInvalidoException("El tablero debe contener exactamente 64 casillas");
         }
 
-        for (int i = 0; i < TAMANIO; i++){
-            for(int j = 0; j < TAMANIO; j++){
-                agregarCasilla(new Posicion(i, j), listaCasillas.get((i*TAMANIO+j)));
+        for (int i = 0; i < TAMANIO; i++) {
+            for (int j = 0; j < TAMANIO; j++) {
+                agregarCasilla(new Posicion(i, j), listaCasillas.get((i * TAMANIO + j)));
             }
         }
     }

@@ -7,9 +7,7 @@ import edu.fiuba.algo3.modelo.partida.Partida;
 import edu.fiuba.algo3.modelo.partida.ResultadoPartida;
 import edu.fiuba.algo3.modelo.tablero.Posicion;
 import edu.fiuba.algo3.repositorios.CargadorPartidaJSON;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -31,10 +29,8 @@ public class PantallaPartidaVista extends BorderPane {
     private final Label tituloResultado = new Label();
     private final Label resumenResultado = new Label();
 
-    private final Set<Posicion> mechsMovidosSinAtacar = new HashSet<>();
     private Posicion mechSeleccionado;
     private Posicion casillaInspeccionada;
-    private Posicion ultimoMechMovido;
     private boolean apuntandoArma = false;
     private List<Posicion> movimientosDisponibles = List.of();
     private List<Posicion> objetivosDisponibles = List.of();
@@ -49,24 +45,28 @@ public class PantallaPartidaVista extends BorderPane {
 
         botonTerminarTurno = new Button("⏭  TERMINAR TURNO");
         botonTerminarTurno.setStyle(
-                "-fx-background-color: #2563eb;"
+                "-fx-background-color: #7546B8;"
                         + "-fx-text-fill: white;"
                         + "-fx-font-size: 15px;"
                         + "-fx-font-weight: bold;"
                         + "-fx-padding: 8 20 8 20;"
                         + "-fx-background-radius: 6;"
+                        + "-fx-border-color: #B99AE8;"
+                        + "-fx-border-radius: 6;"
                         + "-fx-cursor: hand;"
         );
         botonTerminarTurno.setOnAction(new AvanzarFaseHandler(this));
 
         Button botonReiniciar = new Button("↻  NUEVA MISIÓN");
         botonReiniciar.setStyle(
-                "-fx-background-color: #334155;"
-                        + "-fx-text-fill: #f8fafc;"
+                "-fx-background-color: #302044;"
+                        + "-fx-text-fill: #E9D5FF;"
                         + "-fx-font-size: 13.5px;"
                         + "-fx-font-weight: bold;"
                         + "-fx-padding: 8 14 8 14;"
                         + "-fx-background-radius: 6;"
+                        + "-fx-border-color: #7546B8;"
+                        + "-fx-border-radius: 6;"
                         + "-fx-cursor: hand;"
         );
         botonReiniciar.setOnAction(new ReiniciarMisionHandler(this));
@@ -92,7 +92,7 @@ public class PantallaPartidaVista extends BorderPane {
         HBox abajo = new HBox(12, botonTerminarTurno, botonReiniciar, botonSalir);
         abajo.setAlignment(Pos.CENTER);
         abajo.setPadding(new Insets(8));
-        abajo.setStyle("-fx-background-color: #111827; -fx-border-color: #1e293b; -fx-border-width: 1 0 0 0;");
+        abajo.setStyle("-fx-background-color: #21182F; -fx-border-color: #49365F; -fx-border-width: 1.5 0 0 0;");
 
         setTop(barra);
         setCenter(centroConOverlay);
@@ -118,7 +118,7 @@ public class PantallaPartidaVista extends BorderPane {
 
         Button botonJugarDeNuevo = new Button("↻  JUGAR DE NUEVO");
         botonJugarDeNuevo.setStyle(
-                "-fx-background-color: #2563eb;"
+                "-fx-background-color: #7546B8;"
                         + "-fx-text-fill: white;"
                         + "-fx-font-size: 14px;"
                         + "-fx-font-weight: bold;"
@@ -180,7 +180,7 @@ public class PantallaPartidaVista extends BorderPane {
             apuntandoArma = false;
             movimientosDisponibles = List.of();
             objetivosDisponibles = List.of();
-            if (mechsMovidosSinAtacar.contains(posicion)) {
+            if (partida.unidadPuedeDeshacerEn(posicion)) {
                 barra.mostrarMensaje("En el agua el Mech no puede atacar (podés deshacer el movimiento).");
             } else {
                 barra.mostrarMensaje("Este Mech ya completó sus acciones en este turno.");
@@ -221,37 +221,23 @@ public class PantallaPartidaVista extends BorderPane {
     }
 
     public void deshacerMovimiento() {
-        Posicion objetivoDeshacer = posicionCandidataADeshacer();
-        if (objetivoDeshacer == null) {
-            barra.mostrarMensaje("No hay ningún movimiento disponible para deshacer.");
+        if (!puedeDeshacerSeleccionado()) {
+            barra.mostrarMensaje("Seleccioná el Mech que moviste para deshacer su movimiento.");
             return;
         }
-        partida.deshacerMovimiento(objetivoDeshacer);
-        mechsMovidosSinAtacar.clear();
-        ultimoMechMovido = null;
+        partida.deshacerMovimiento(mechSeleccionado);
         limpiarSeleccion();
         barra.mostrarMensaje("↩ Movimiento deshecho (ya usaste el deshacer de este turno).");
         refrescar();
     }
 
-    private Posicion posicionCandidataADeshacer() {
-        if (!esFaseDelJugador() || !partida.deshacerDisponible()) {
-            return null;
-        }
-        if (mechSeleccionado != null) {
-            return mechsMovidosSinAtacar.contains(mechSeleccionado) ? mechSeleccionado : null;
-        }
-        if (ultimoMechMovido != null && mechsMovidosSinAtacar.contains(ultimoMechMovido)) {
-            return ultimoMechMovido;
-        }
-        return null;
+    private boolean puedeDeshacerSeleccionado() {
+        return mechSeleccionado != null && partida.unidadPuedeDeshacerEn(mechSeleccionado);
     }
 
     public void reiniciarMision() {
         this.partida = new CargadorPartidaJSON().cargarMisionPredefinida();
         this.partida.avanzarFase();
-        this.mechsMovidosSinAtacar.clear();
-        this.ultimoMechMovido = null;
         this.botonTerminarTurno.setDisable(false);
         this.cartelFinDePartida.setVisible(false);
         limpiarSeleccion();
@@ -262,8 +248,6 @@ public class PantallaPartidaVista extends BorderPane {
     private void ejecutarMovimiento(Posicion destino) {
         try {
             partida.moverUnidad(mechSeleccionado, destino);
-            mechsMovidosSinAtacar.add(destino);
-            ultimoMechMovido = destino;
             seleccionarMech(destino);
         } catch (RuntimeException e) {
             System.err.println("Error al mover la unidad: " + e);
@@ -277,11 +261,6 @@ public class PantallaPartidaVista extends BorderPane {
         try {
             Posicion atacante = mechSeleccionado;
             partida.atacar(atacante, objetivo);
-            mechsMovidosSinAtacar.remove(atacante);
-            mechsMovidosSinAtacar.removeIf(pos -> !hayMechEn(pos));
-            if (atacante.equals(ultimoMechMovido) || (ultimoMechMovido != null && !hayMechEn(ultimoMechMovido))) {
-                ultimoMechMovido = null;
-            }
             limpiarSeleccion();
             barra.mostrarMensaje("💥 ¡Ataque ejecutado!");
             refrescar();
@@ -309,8 +288,6 @@ public class PantallaPartidaVista extends BorderPane {
     }
 
     public void avanzarFase() {
-        mechsMovidosSinAtacar.clear();
-        ultimoMechMovido = null;
         limpiarSeleccion();
 
         partida.avanzarFase();
@@ -346,7 +323,7 @@ public class PantallaPartidaVista extends BorderPane {
             );
             cartelFinDePartida.setStyle(
                     "-fx-background-color: rgba(15, 23, 42, 0.96);"
-                            + "-fx-border-color: " + (esVictoria ? "#facc15;" : "#ef4444;")
+                            + "-fx-border-color: #7546B8;"
                             + "-fx-border-width: 3;"
                             + "-fx-background-radius: 12;"
                             + "-fx-border-radius: 12;"
@@ -357,7 +334,7 @@ public class PantallaPartidaVista extends BorderPane {
             cartelFinDePartida.setVisible(false);
         }
 
-        boolean puedeDeshacerAhora = posicionCandidataADeshacer() != null;
+        boolean puedeDeshacerAhora = puedeDeshacerSeleccionado();
         tablero.actualizar(partida, mechSeleccionado, movimientosDisponibles, objetivosDisponibles);
         panelAcciones.actualizar(
                 partida,

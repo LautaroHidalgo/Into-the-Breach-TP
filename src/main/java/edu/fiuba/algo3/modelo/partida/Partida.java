@@ -82,6 +82,10 @@ public class Partida {
         return estado.deshacerDisponible(this);
     }
 
+    public boolean unidadPuedeDeshacerEn(Posicion posicion) {
+        return estado.puedeDeshacerMovimientoEn(this, posicion);
+    }
+
     public List<Posicion> movimientosValidosDesde(Posicion origen) {
         return tablero.movimientosValidosDesde(origen);
     }
@@ -144,6 +148,10 @@ public class Partida {
 
     boolean deshacerDisponibleEnElTurno() {
         return turno.deshacerDisponible();
+    }
+
+    boolean puedeDeshacerEnElTurno(Posicion posicion) {
+        return turno.puedeDeshacerMovimientoEn(posicion);
     }
 
     // Ejecuta los ataques anunciados y, al final de la resolución, verifica si terminó la partida.

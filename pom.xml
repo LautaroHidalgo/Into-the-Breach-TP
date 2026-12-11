@@ -89,6 +89,15 @@
   </profiles>
   <build>
     <testSourceDirectory>src/main/test</testSourceDirectory>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+      </resource>
+      <resource>
+        <directory>src/main/mapas</directory>
+        <targetPath>mapas</targetPath>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>org.pitest</groupId>

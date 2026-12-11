@@ -10,6 +10,10 @@ public interface Comando {
         return false;
     }
 
+    default boolean puedeDeshacerse() {
+        return false;
+    }
+
     default Comando registrarEnTurno(Comando nuevoMovimiento) {
         return nuevoMovimiento;
     }
